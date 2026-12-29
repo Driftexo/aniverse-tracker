@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Anime und Manga Tracker</title>
+<meta name="claude:search" content="Lokaler Anime- und Manga-Tracker mit AMOLED-Schwarz und Design im Liquid-Glass-Stil. Unten ein Dock mit Anime, Manga und Profil. Fortschritt, Arcs mit Namen, Covern und Filler-Markierung sowie Presets für 100 Animes und One Piece als Manga mit Bandzählung. Daten bleiben im Browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--bg:#000;--glass:rgba(255,255,255,.07);--glass2:rgba(255,255,255,.12);--line:rgba(255,255,255,.14);--tx:#f4f4f6;--mu:rgba(244,244,246,.55);--ac:#a78bfa;--ok:#6ee7b7;--wa:#fcd34d;--er:#fb7185;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{min-height:100vh;background:radial-gradient(600px 400px at 85% -5%,rgba(167,139,250,.18),transparent 70%),radial-gradient(500px 400px at -10% 40%,rgba(110,231,183,.08),transparent 70%),#000;background-attachment:fixed}
+.g{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%)}
+main{max-width:640px;margin:0 auto;padding:20px 16px 130px}
+h1{font-size:28px;font-weight:650;letter-spacing:-.5px;margin:8px 4px 16px}
+.sub{color:var(--mu);font-size:13px;margin:-10px 4px 16px}
+.row{display:flex;gap:8px;align-items:center}
+input,select{width:100%;background:var(--glass);border:1px solid var(--line);color:var(--tx);border-radius:14px;padding:12px 14px;font:inherit;font-size:15px;outline:none}
+input:focus,select:focus{border-color:var(--ac)}
+select option{background:#111}
+.ib{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--glass2);border:1px solid var(--line);color:var(--tx);cursor:pointer;padding:0}
+.ib.ac{background:var(--ac);color:#000;border-color:transparent}
+.ib svg,.dk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:12px 0;padding-bottom:2px;scrollbar-width:none}
+.chip{flex:none;padding:8px 14px;border-radius:99px;font-size:13px;color:var(--mu);background:var(--glass);border:1px solid var(--line);cursor:pointer}
+.chip.on{color:#000;background:var(--tx);border-color:transparent}
+.card{padding:14px 16px;margin-bottom:10px}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.t{font-size:16px;font-weight:600;line-height:1.3;word-break:break-word}
+.meta{font-size:12px;color:var(--mu);margin-top:4px;display:flex;gap:10px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px}
+.bar{height:5px;border-radius:9px;background:rgba(255,255,255,.1);margin:12px 0 0;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),#67e8f9);border-radius:9px}
+.acts{display:flex;gap:6px}
+.acts .ib{width:38px;height:38px;border-radius:12px}
+.empty{text-align:center;color:var(--mu);padding:48px 20px}
+.empty svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.4;margin-bottom:10px}
+.dt{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--glass)}.dt summary{cursor:pointer;font-size:14px;color:var(--mu);list-style:none}.dt summary::-webkit-details-marker{display:none}.dt[open] summary{color:var(--tx)}.pg{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px;max-height:380px;overflow-y:auto}
+.cv{width:48px;height:68px;object-fit:cover;border-radius:10px;flex:none;border:1px solid var(--line)}
+.it{height:124px;padding:12px;display:flex;gap:12px;align-items:stretch}
+.it .cv{width:62px;height:100px;border-radius:12px}
+.cv.ph{display:grid;place-items:center;background:var(--glass2);color:var(--mu)}.cv.ph svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6}
+.ct{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.hd,.ft{display:flex;align-items:center;gap:8px}
+.hd .ib{margin-left:auto}.sc{display:inline-flex;align-items:center;gap:3px;font-size:12px;color:var(--mu);flex:none}
+.it .t{flex:0 1 auto;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .meta{margin:0;padding:3px 0;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.it .meta span{display:inline-flex;align-items:center;vertical-align:middle}
+.it .meta span+span:before{content:"";width:1px;height:10px;background:var(--line);margin:0 8px}
+.it .bar{flex:1;margin:0}
+.ib.sm{width:32px;height:32px;border-radius:11px}
+.pt{display:flex;gap:10px;padding:10px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04)}
+.cvs{position:relative;flex:none;width:52px;height:74px;border-radius:10px;display:grid;place-items:center;background:var(--glass2);border:1px dashed var(--line);color:var(--mu);cursor:pointer;overflow:hidden}
+.cvs img{width:100%;height:100%;object-fit:cover}
+.cvs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.cvs .rm{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.75);color:#fff;border:0;padding:0;display:grid;place-items:center}
+.cvs .rm svg{width:12px;height:12px;stroke:#fff}
+.pc{flex:1;min-width:0;display:grid;gap:8px;align-content:center}
+.pc input{padding:9px 12px;font-size:14px}
+.chip.fl{flex:none;padding:9px 14px}.chip.fl.on{background:var(--wa);color:#000;border-color:transparent}
+.tg{color:var(--wa)}
+.dkr{display:flex;gap:6px}
+.fade{position:fixed;left:0;right:0;bottom:0;height:calc(170px + env(safe-area-inset-bottom,0px));pointer-events:none;z-index:4}
+.fade i,.fade b{position:absolute;left:0;right:0;bottom:0;display:block}
+.fade i:nth-child(1){height:100%;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);-webkit-mask-image:linear-gradient(to top,#000 20%,transparent);mask-image:linear-gradient(to top,#000 20%,transparent)}
+.fade i:nth-child(2){height:75%;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(to top,#000 30%,transparent);mask-image:linear-gradient(to top,#000 30%,transparent)}
+.fade i:nth-child(3){height:50%;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(to top,#000 40%,transparent);mask-image:linear-gradient(to top,#000 40%,transparent)}
+.fade b{height:85%;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.45) 45%,transparent)}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;padding:8px;border-radius:30px;z-index:5;background:rgba(20,20,24,.55)}
+.dk{width:68px;height:52px;border-radius:22px;display:grid;place-items:center;color:var(--mu);background:none;border:0;cursor:pointer;transition:.2s}
+.dk.on{color:var(--tx);background:var(--glass2);box-shadow:inset 0 0 0 1px var(--line)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:10;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ov.on{display:flex}
+.sh{max-height:92vh;overflow-y:auto;width:100%;max-width:640px;border-radius:28px 28px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px));background:rgba(18,18,22,.8);display:grid;gap:12px}
+.sh h2{margin:0;font-size:18px}
+.lb{font-size:12px;color:var(--mu);margin:0 0 5px 4px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--glass2);color:var(--tx);font:inherit;font-weight:600;cursor:pointer}
+.btn.p{background:var(--ac);color:#000;border-color:transparent}
+.btn.d{color:var(--er)}
+.stat{padding:16px;text-align:center}
+.stat b{display:block;font-size:30px;font-weight:650}
+.stat span{font-size:12px;color:var(--mu)}
+.av{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;background:var(--glass2);border:1px solid var(--line);font-size:34px;font-weight:650}
+
+/* Liquid Glass: Glas nur auf der Bedienebene, Inhalte auf festen Flächen */
+:root{--sf:#141417;--fill:rgba(118,118,128,.22);--sp:cubic-bezier(.32,.72,0,1)}
+body{background:radial-gradient(600px 420px at 85% -5%,rgba(167,139,250,.22),transparent 70%),radial-gradient(500px 420px at -10% 45%,rgba(103,232,249,.1),transparent 70%),#000;background-attachment:fixed;font-family:-apple-system,system-ui,sans-serif}
+.g{background:var(--sf);border:0;border-radius:24px;backdrop-filter:none;-webkit-backdrop-filter:none}
+.dock,.sh,.lt .ib,#q{background:rgba(38,38,44,.55);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);border:.5px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05),0 10px 30px rgba(0,0,0,.45)}
+.lt{display:flex;justify-content:space-between;align-items:center}
+h1{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.sub{margin-top:-12px}
+.lt .ib{width:48px;height:48px;border-radius:50%}
+.lt .ib.ac{background:rgba(167,139,250,.9)}
+#q{border-radius:99px;padding:13px 18px;font-size:16px}
+input,select,textarea{background:var(--fill);border-color:transparent;font-size:16px}
+.ib,.btn{background:var(--fill);border:0;border-radius:99px}
+.acts .ib,.ib.sm{border-radius:50%}
+.ib.ac,.btn.p{background:var(--ac);color:#000}
+.chip{background:var(--fill);border:0;font-weight:500}
+.it{padding:12px}.it .cv{border-radius:12px}
+.pt,.dt{background:var(--fill);border:0;border-radius:18px}
+.bar{background:var(--fill)}
+.fade{height:calc(120px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,rgba(0,0,0,.8),transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(to top,#000 35%,transparent);mask-image:linear-gradient(to top,#000 35%,transparent)}
+.dock{padding:5px;border-radius:99px}
+.dkr{position:relative;gap:4px}
+.ind{position:absolute;left:0;top:0;width:78px;height:54px;border-radius:99px;background:rgba(255,255,255,.14);transition:transform .4s var(--sp)}
+.dk,.dk.on{position:relative;width:78px;height:54px;border-radius:99px;background:none;box-shadow:none;gap:2px;place-content:center;justify-items:center;font:600 10px/1.2 system-ui;transition:color .2s}
+.dk.on{color:var(--ac)}
+.ov{display:flex;visibility:hidden;opacity:0;background:rgba(0,0,0,.4);backdrop-filter:none;-webkit-backdrop-filter:none;transition:opacity .25s,visibility .25s}
+.ov.on{visibility:visible;opacity:1}
+.sh{border-radius:36px 36px 0 0;border-bottom:0;background:rgba(30,30,36,.72);transform:translateY(100%);transition:transform .4s var(--sp);overscroll-behavior:contain;align-content:start}
+.ov.on .sh{transform:none}
+.sh h2{margin:-20px 0 0;padding:26px 0 2px;position:relative;text-align:center;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.sh h2::before{content:"";position:absolute;top:8px;left:50%;margin-left:-18px;width:36px;height:5px;border-radius:9px;background:rgba(255,255,255,.3)}
+button,.chip,label.btn{transition:transform .1s ease-out,filter .1s}
+button:active,.chip:active,label.btn:active{transform:scale(.95);filter:brightness(1.25)}
+@media (prefers-reduced-motion:reduce){.sh,.ind{transition:none;}button:active,.chip:active,label.btn:active{transform:none}}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.dock,.sh,.lt .ib,#q{background:#1c1c1e;backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid rgba(255,255,255,.4)}.lt .ib.ac{background:var(--ac)}.fade{display:none}}
+
+/* Klares Glas statt Milchglas: kaum Unschärfe, helle Lichtkanten */
+.dock,.lt .ib,#q{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 45%,rgba(255,255,255,.08)),rgba(20,20,26,.28);backdrop-filter:blur(2px) saturate(190%) brightness(1.08);-webkit-backdrop-filter:blur(2px) saturate(190%) brightness(1.08);border:0;box-shadow:inset 1px 1.5px 1px -.5px rgba(255,255,255,.6),inset -1px -1.5px 1px -.5px rgba(255,255,255,.35),inset 0 0 14px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.45)}
+.lt .ib.ac{background:linear-gradient(160deg,rgba(255,255,255,.35),transparent 50%),rgba(167,139,250,.82)}
+.sh{background:rgba(24,24,30,.74);backdrop-filter:blur(8px) saturate(190%);-webkit-backdrop-filter:blur(8px) saturate(190%);box-shadow:inset 0 1.5px 1px -.5px rgba(255,255,255,.55),inset 0 0 24px rgba(255,255,255,.05)}
+.fade{backdrop-filter:none;-webkit-backdrop-filter:none}
+.ind{box-shadow:inset 1px 1px 1px -.5px rgba(255,255,255,.55),inset -1px -1px 1px -.5px rgba(255,255,255,.25)}
+.ib svg,.dk svg,.cv.ph svg,.cvs svg,.empty svg{fill:currentColor;stroke:none}
+.cvs .rm svg{fill:none;stroke:#fff}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.dock,.sh,.lt .ib,#q{background:#1c1c1e;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid rgba(255,255,255,.4)}.lt .ib.ac{background:var(--ac)}}
+</style>
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tracker">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<main id="app"></main>
+<div class="fade" aria-hidden="true"></div>
+<nav class="dock g" id="dock"><div class="dkr" id="dk"></div></nav>
+<div class="ov" id="ov"><div class="sh g" id="sh"></div></div>
+<!-- DATENBANK: Neue Animes einfach als weiteren Eintrag in die Liste unten einfügen. Format: title, optional alias, dazu arcs (name, episodes, filler) oder episodesPerSeason. -->
+<script type="application/json" id="pdb">
+[
+  {
+    "title": "Attack on Titan",
+    "arcs": [
+      {"name": "Fall of Shiganshina", "episodes": 2, "filler": false},
+      {"name": "104th Training Corps", "episodes": 2, "filler": false},
+      {"name": "Battle of Trost District", "episodes": 9, "filler": false},
+      {"name": "Eve of the Counterattack", "episodes": 3, "filler": false},
+      {"name": "57th Exterior Scouting Mission", "episodes": 6, "filler": false},
+      {"name": "Assault on Stohess", "episodes": 3, "filler": false},
+      {"name": "Clash of the Titans", "episodes": 12, "filler": false},
+      {"name": "Royal Government", "episodes": 12, "filler": false},
+      {"name": "Return to Shiganshina", "episodes": 10, "filler": false},
+      {"name": "Marley", "episodes": 8, "filler": false},
+      {"name": "War for Paradis", "episodes": 27, "filler": false}
+    ]
+  },
+  {
+    "title": "Fullmetal Alchemist: Brotherhood",
+    "arcs": [
+      {"name": "Introduction & Liore", "episodes": 4, "filler": false},
+      {"name": "State Alchemist & Tucker", "episodes": 10, "filler": false},
+      {"name": "Dublith & Greed", "episodes": 5, "filler": false},
+      {"name": "Fifth Laboratory & Homunculi", "episodes": 11, "filler": false},
+      {"name": "Briggs & Northern Wall", "episodes": 15, "filler": false},
+      {"name": "The Promised Day", "episodes": 19, "filler": false}
+    ]
+  },
+  {
+    "title": "Death Note",
+    "arcs": [
+      {"name": "L Investigation", "episodes": 15, "filler": false},
+      {"name": "Yotsuba", "episodes": 9, "filler": false},
+      {"name": "Near & Mello", "episodes": 13, "filler": false}
+    ]
+  },
+  {
+    "title": "Demon Slayer: Kimetsu no Yaiba",
+    "arcs": [
+      {"name": "Final Selection", "episodes": 5, "filler": false},
+      {"name": "Kidnapper's Bog & Asakusa", "episodes": 5, "filler": false},
+      {"name": "Tsuzumi Mansion", "episodes": 4, "filler": false},
+      {"name": "Mount Natagumo", "episodes": 7, "filler": false},
+      {"name": "Rehabilitation Training", "episodes": 5, "filler": false},
+      {"name": "Mugen Train", "episodes": 7, "filler": false},
+      {"name": "Entertainment District", "episodes": 11, "filler": false},
+      {"name": "Swordsmith Village", "episodes": 11, "filler": false},
+      {"name": "Hashira Training", "episodes": 8, "filler": false}
+    ]
+  },
+  {
+    "title": "Jujutsu Kaisen",
+    "arcs": [
+      {"name": "Cursed Child / Fearsome Womb", "episodes": 8, "filler": false},
+      {"name": "Vs. Mahito", "episodes": 5, "filler": false},
+      {"name": "Kyoto Goodwill Event", "episodes": 8, "filler": false},
+      {"name": "Death Painting", "episodes": 3, "filler": false},
+      {"name": "Hidden Inventory / Premature Death", "episodes": 5, "filler": false},
+      {"name": "Shibuya Incident", "episodes": 18, "filler": false}
+    ]
+  },
+  {
+    "title": "Hunter x Hunter (2011)",
+    "arcs": [
+      {"name": "Hunter Exam", "episodes": 21, "filler": false},
+      {"name": "Zoldyck Family", "episodes": 5, "filler": false},
+      {"name": "Heavens Arena", "episodes": 10, "filler": false},
+      {"name": "Yorknew City", "episodes": 22, "filler": false},
+      {"name": "Greed Island", "episodes": 17, "filler": false},
+      {"name": "Chimera Ant", "episodes": 61, "filler": false},
+      {"name": "13th Hunter Chairman Election", "episodes": 12, "filler": false}
+    ]
+  },
+  {
+    "title": "Naruto",
+    "arcs": [
+      {"name": "Prologue — Land of Waves", "episodes": 19, "filler": false},
+      {"name": "Chunin Exams", "episodes": 48, "filler": false},
+      {"name": "Konoha Crush", "episodes": 13, "filler": false},
+      {"name": "Search for Tsunade", "episodes": 20, "filler": false},
+      {"name": "Land of Tea Escort Mission", "episodes": 6, "filler": true},
+      {"name": "Sasuke Recovery Mission", "episodes": 29, "filler": false},
+      {"name": "Land of Rice Fields Investigation Mission", "episodes": 6, "filler": true},
+      {"name": "Mizuki Tracking Mission", "episodes": 6, "filler": true},
+      {"name": "Bikochu Search Mission", "episodes": 4, "filler": true},
+      {"name": "Kurosuki Family Removal Mission", "episodes": 6, "filler": true},
+      {"name": "Gosunkugi Capture Mission", "episodes": 3, "filler": true},
+      {"name": "Cursed Warrior Extermination Mission", "episodes": 8, "filler": true},
+      {"name": "Kaima Capture Mission", "episodes": 5, "filler": true},
+      {"name": "Sunagakure Support Mission & Standalone Fillers", "episodes": 47, "filler": true}
+    ]
+  },
+  {
+    "title": "My Hero Academia",
+    "arcs": [
+      {"name": "Entrance Exam", "episodes": 4, "filler": false},
+      {"name": "Quirk Apprehension Test", "episodes": 3, "filler": false},
+      {"name": "Battle Trial", "episodes": 1, "filler": false},
+      {"name": "U.S.J.", "episodes": 5, "filler": false},
+      {"name": "U.A. Sports Festival", "episodes": 12, "filler": false},
+      {"name": "Vs. Hero Killer", "episodes": 8, "filler": false},
+      {"name": "Final Exams", "episodes": 5, "filler": false},
+      {"name": "Forest Training Camp", "episodes": 7, "filler": false},
+      {"name": "Hideout Raid", "episodes": 5, "filler": false},
+      {"name": "Provisional Hero License Exam", "episodes": 13, "filler": false},
+      {"name": "Shie Hassaikai", "episodes": 16, "filler": false},
+      {"name": "U.A. School Festival & Pro Hero", "episodes": 9, "filler": false},
+      {"name": "Joint Training, Meta Liberation Army & Endeavor Agency", "episodes": 25, "filler": false},
+      {"name": "Paranormal Liberation War, Dark Hero & Final War", "episodes": 46, "filler": false}
+    ]
+  },
+  {
+    "title": "One Punch Man",
+    "arcs": [
+      {"name": "Introduction", "episodes": 2, "filler": false},
+      {"name": "House of Evolution", "episodes": 2, "filler": false},
+      {"name": "Hero Association & Deep Sea King", "episodes": 5, "filler": false},
+      {"name": "Alien Conquerors", "episodes": 3, "filler": false},
+      {"name": "Hero Hunter & Super Fight", "episodes": 12, "filler": false}
+    ]
+  },
+  {
+    "title": "Steins;Gate",
+    "arcs": [
+      {"name": "D-Mail Experiments", "episodes": 12, "filler": false},
+      {"name": "Alpha Attractor Field", "episodes": 10, "filler": false},
+      {"name": "Steins Gate Worldline", "episodes": 2, "filler": false}
+    ]
+  },
+  {
+    "title": "Cowboy Bebop",
+    "arcs": [
+      {"name": "Bebop Crew & Bounty Contracts", "episodes": 11, "filler": false},
+      {"name": "Jupiter Jazz & Faye's Past", "episodes": 7, "filler": false},
+      {"name": "The Real Folk Blues", "episodes": 8, "filler": false}
+    ]
+  },
+  {
+    "title": "Code Geass: Lelouch of the Rebellion",
+    "arcs": [
+      {"name": "Birth of Zero", "episodes": 12, "filler": false},
+      {"name": "Black Knights & Special Administrative Zone", "episodes": 13, "filler": false},
+      {"name": "Return of Zero & Chinese Federation", "episodes": 13, "filler": false},
+      {"name": "Emperor Lelouch & Zero Requiem", "episodes": 12, "filler": false}
+    ]
+  },
+  {
+    "title": "Chainsaw Man",
+    "arcs": [
+      {"name": "Introduction & Bat Devil", "episodes": 4, "filler": false},
+      {"name": "Eternity Devil", "episodes": 2, "filler": false},
+      {"name": "Katana Man", "episodes": 6, "filler": false}
+    ]
+  },
+  {
+    "title": "Frieren: Beyond Journey's End",
+    "arcs": [
+      {"name": "After the Hero's Party", "episodes": 4, "filler": false},
+      {"name": "Aura the Guillotine", "episodes": 6, "filler": false},
+      {"name": "Northern Plateau Travel", "episodes": 7, "filler": false},
+      {"name": "First-Class Mage Exam", "episodes": 11, "filler": false}
+    ]
+  },
+  {
+    "title": "Vinland Saga",
+    "arcs": [
+      {"name": "War in England", "episodes": 24, "filler": false},
+      {"name": "Slave Arc", "episodes": 24, "filler": false}
+    ]
+  },
+  {
+    "title": "Mob Psycho 100",
+    "arcs": [
+      {"name": "Introductory Arc", "episodes": 2, "filler": false},
+      {"name": "LOL Arc", "episodes": 1, "filler": false},
+      {"name": "Teru Arc", "episodes": 2, "filler": false},
+      {"name": "Ritsu Arc", "episodes": 3, "filler": false},
+      {"name": "7th Division Arc", "episodes": 4, "filler": false},
+      {"name": "Urban Legends & Mogami Arc", "episodes": 5, "filler": false},
+      {"name": "Separate Ways Arc", "episodes": 2, "filler": false},
+      {"name": "World Domination Arc", "episodes": 6, "filler": false},
+      {"name": "Divine Tree Arc", "episodes": 6, "filler": false},
+      {"name": "Telepathy Arc", "episodes": 2, "filler": false},
+      {"name": "Alien Arc", "episodes": 1, "filler": false},
+      {"name": "???% Arc", "episodes": 3, "filler": false}
+    ]
+  },
+  {
+    "title": "Haikyu!!",
+    "arcs": [
+      {"name": "Karasuno High Team Formation", "episodes": 13, "filler": false},
+      {"name": "Inter-High Prelims", "episodes": 12, "filler": false},
+      {"name": "Tokyo Expedition", "episodes": 11, "filler": false},
+      {"name": "Spring High Primary Qualifiers", "episodes": 14, "filler": false},
+      {"name": "Shiratorizawa Match", "episodes": 10, "filler": false},
+      {"name": "Tokyo Nationals (Inarizaki)", "episodes": 25, "filler": false}
+    ]
+  },
+  {
+    "title": "Dragon Ball Z",
+    "arcs": [
+      {"name": "Saiyan Saga", "episodes": 35, "filler": false},
+      {"name": "Fake Namek", "episodes": 9, "filler": true},
+      {"name": "Namek Saga", "episodes": 30, "filler": false},
+      {"name": "Captain Ginyu & Frieza Saga", "episodes": 33, "filler": false},
+      {"name": "Garlic Jr. Saga", "episodes": 10, "filler": true},
+      {"name": "Trunks Saga", "episodes": 8, "filler": false},
+      {"name": "Androids Saga", "episodes": 14, "filler": false},
+      {"name": "Imperfect & Perfect Cell Saga", "episodes": 26, "filler": false},
+      {"name": "Cell Games Saga", "episodes": 29, "filler": false},
+      {"name": "Other World Tournament", "episodes": 5, "filler": true},
+      {"name": "Great Saiyaman & World Tournament", "episodes": 20, "filler": false},
+      {"name": "Babidi & Majin Buu Saga", "episodes": 34, "filler": false},
+      {"name": "Fusion & Kid Buu Saga", "episodes": 34, "filler": false},
+      {"name": "Peaceful World Saga", "episodes": 4, "filler": false}
+    ]
+  },
+  {
+    "title": "One Piece",
+    "arcs": [
+      {"name": "Romance Dawn", "episodes": 3, "filler": false},
+      {"name": "Orange Town", "episodes": 5, "filler": false},
+      {"name": "Syrup Village", "episodes": 10, "filler": false},
+      {"name": "Baratie", "episodes": 12, "filler": false},
+      {"name": "Arlong Park", "episodes": 14, "filler": false},
+      {"name": "Buggy's Crew Adventure Chronicles", "episodes": 3, "filler": false},
+      {"name": "Loguetown", "episodes": 6, "filler": false},
+      {"name": "Warship Island", "episodes": 8, "filler": true},
+      {"name": "Reverse Mountain", "episodes": 2, "filler": false},
+      {"name": "Whisky Peak", "episodes": 4, "filler": false},
+      {"name": "Diary of Koby-Meppo", "episodes": 2, "filler": false},
+      {"name": "Little Garden", "episodes": 8, "filler": false},
+      {"name": "Drum Island", "episodes": 14, "filler": false},
+      {"name": "Arabasta", "episodes": 39, "filler": false},
+      {"name": "Post-Arabasta", "episodes": 5, "filler": true},
+      {"name": "Goat Island", "episodes": 3, "filler": true},
+      {"name": "Ruluka Island", "episodes": 5, "filler": true},
+      {"name": "Jaya", "episodes": 9, "filler": false},
+      {"name": "Skypiea", "episodes": 43, "filler": false},
+      {"name": "G-8", "episodes": 11, "filler": true},
+      {"name": "Long Ring Long Land", "episodes": 13, "filler": false},
+      {"name": "Ocean's Dream", "episodes": 5, "filler": true},
+      {"name": "Foxy's Return", "episodes": 4, "filler": true},
+      {"name": "Water 7", "episodes": 35, "filler": false},
+      {"name": "Enies Lobby", "episodes": 49, "filler": false},
+      {"name": "Post-Enies Lobby", "episodes": 13, "filler": false},
+      {"name": "Ice Hunter", "episodes": 11, "filler": true},
+      {"name": "Thriller Bark", "episodes": 45, "filler": false},
+      {"name": "Spa Island", "episodes": 3, "filler": true},
+      {"name": "Sabaody Archipelago", "episodes": 23, "filler": false},
+      {"name": "Amazon Lily", "episodes": 14, "filler": false},
+      {"name": "Impel Down", "episodes": 35, "filler": false},
+      {"name": "Marineford", "episodes": 33, "filler": false},
+      {"name": "Post-War", "episodes": 27, "filler": false},
+      {"name": "Return to Sabaody & Fish-Man Island", "episodes": 58, "filler": false},
+      {"name": "Z's Ambition", "episodes": 4, "filler": true},
+      {"name": "Punk Hazard & Caesar Retrieval", "episodes": 50, "filler": false},
+      {"name": "Dressrosa", "episodes": 118, "filler": false},
+      {"name": "Silver Mine", "episodes": 4, "filler": true},
+      {"name": "Zou & Marine Rookie", "episodes": 32, "filler": false},
+      {"name": "Whole Cake Island & Levely", "episodes": 107, "filler": false},
+      {"name": "Wano Country & Egghead", "episodes": 233, "filler": false}
+    ]
+  },
+  {
+    "title": "Naruto Shippuden",
+    "arcs": [
+      {"name": "Kazekage Rescue Mission", "episodes": 32, "filler": false},
+      {"name": "Tenchi Bridge Reconnaissance Mission", "episodes": 21, "filler": false},
+      {"name": "Twelve Guardian Ninja", "episodes": 18, "filler": true},
+      {"name": "Akatsuki Suppression Mission", "episodes": 17, "filler": false},
+      {"name": "Three-Tails' Appearance", "episodes": 24, "filler": true},
+      {"name": "Itachi Pursuit Mission", "episodes": 14, "filler": false},
+      {"name": "Tale of Jiraiya the Gallant", "episodes": 7, "filler": false},
+      {"name": "Fated Battle Between Brothers", "episodes": 10, "filler": false},
+      {"name": "Six-Tails Unleashed", "episodes": 8, "filler": true},
+      {"name": "Pain's Assault", "episodes": 24, "filler": false},
+      {"name": "Past Arc: The Locus of Konoha", "episodes": 21, "filler": true},
+      {"name": "Five Kage Summit", "episodes": 25, "filler": false},
+      {"name": "Paradise Life on a Boat", "episodes": 21, "filler": true},
+      {"name": "Fourth Shinobi World War: Countdown", "episodes": 33, "filler": false},
+      {"name": "Fourth Shinobi World War: Confrontation", "episodes": 45, "filler": false},
+      {"name": "Fourth Shinobi World War: Climax", "episodes": 28, "filler": false},
+      {"name": "Kakashi's Anbu Arc", "episodes": 13, "filler": true},
+      {"name": "Birth of the Ten-Tails' Jinchuriki", "episodes": 32, "filler": false},
+      {"name": "In Naruto's Footsteps: The Friends' Paths", "episodes": 20, "filler": true},
+      {"name": "Kaguya Otsutsuki Strikes", "episodes": 66, "filler": false},
+      {"name": "Childhood & Post-War Novels", "episodes": 21, "filler": false}
+    ]
+  },
+  {
+    "title": "Bleach",
+    "arcs": [
+      {"name": "Agent of the Shinigami", "episodes": 20, "filler": false},
+      {"name": "Soul Society: The Entry", "episodes": 21, "filler": false},
+      {"name": "Soul Society: The Rescue", "episodes": 22, "filler": false},
+      {"name": "The Bount", "episodes": 28, "filler": true},
+      {"name": "The Assault (Bount)", "episodes": 18, "filler": true},
+      {"name": "The Arrancar", "episodes": 22, "filler": false},
+      {"name": "The Hueco Mundo Sneak Entry", "episodes": 20, "filler": false},
+      {"name": "The Fierce Fight", "episodes": 16, "filler": false},
+      {"name": "The New Captain Shusuke Amagai", "episodes": 22, "filler": true},
+      {"name": "The Arrancar vs. Shinigami", "episodes": 16, "filler": false},
+      {"name": "The Past", "episodes": 7, "filler": false},
+      {"name": "Arrancar: Decisive Battle of Karakura", "episodes": 17, "filler": false},
+      {"name": "Zanpakuto: The Alternate Tale", "episodes": 36, "filler": true},
+      {"name": "Arrancar: Downfall", "episodes": 51, "filler": false},
+      {"name": "Gotei 13 Invading Army", "episodes": 26, "filler": true},
+      {"name": "The Lost Substitute Shinigami", "episodes": 24, "filler": false}
+    ]
+  },
+  {
+    "title": "Tokyo Ghoul",
+    "arcs": [
+      {"name": "Doves' Emergence", "episodes": 4, "filler": false},
+      {"name": "Gourmet", "episodes": 3, "filler": false},
+      {"name": "Aogiri Tree", "episodes": 5, "filler": false},
+      {"name": "Root A (Anime-Original)", "episodes": 12, "filler": true},
+      {"name": "Auction & Tsukiyama Family Extermination", "episodes": 12, "filler": false},
+      {"name": "Rushima Landing & Dragon", "episodes": 12, "filler": false}
+    ]
+  },
+  {
+    "title": "Sword Art Online",
+    "arcs": [
+      {"name": "Aincrad", "episodes": 14, "filler": false},
+      {"name": "Fairy Dance", "episodes": 11, "filler": false},
+      {"name": "Phantom Bullet", "episodes": 14, "filler": false},
+      {"name": "Calibur", "episodes": 3, "filler": false},
+      {"name": "Mother's Rosario", "episodes": 7, "filler": false},
+      {"name": "Alicization", "episodes": 24, "filler": false},
+      {"name": "Alicization: War of Underworld", "episodes": 23, "filler": false}
+    ]
+  },
+  {
+    "title": "Black Clover",
+    "arcs": [
+      {"name": "Magic Knights Entrance", "episodes": 13, "filler": false},
+      {"name": "Dungeon Exploration", "episodes": 6, "filler": false},
+      {"name": "Royal Capital Assault", "episodes": 8, "filler": false},
+      {"name": "Eye of the Midnight Sun Encounter", "episodes": 12, "filler": false},
+      {"name": "Seabed Temple", "episodes": 12, "filler": false},
+      {"name": "Witches' Forest", "episodes": 14, "filler": false},
+      {"name": "Royal Knights", "episodes": 31, "filler": false},
+      {"name": "Elf Reincarnation", "episodes": 33, "filler": false},
+      {"name": "Time Skip / Training", "episodes": 28, "filler": true},
+      {"name": "Heart Kingdom Joint Struggle", "episodes": 10, "filler": false},
+      {"name": "Spade Kingdom Raid", "episodes": 3, "filler": false}
+    ]
+  },
+  {
+    "title": "Spy x Family",
+    "arcs": [
+      {"name": "Admissions", "episodes": 6, "filler": false},
+      {"name": "Stella Star", "episodes": 5, "filler": false},
+      {"name": "Doggy Crisis", "episodes": 4, "filler": false},
+      {"name": "Midterms & Campbelldon Tennis", "episodes": 10, "filler": false},
+      {"name": "Red Circus / Daybreak", "episodes": 2, "filler": false},
+      {"name": "Cruise Adventure", "episodes": 8, "filler": false},
+      {"name": "Bondman & Holiday", "episodes": 2, "filler": false}
+    ]
+  },
+  {
+    "title": "Solo Leveling",
+    "arcs": [
+      {"name": "D-Rank Dungeon & Double Dungeon", "episodes": 2, "filler": false},
+      {"name": "System Awakening & Job Change", "episodes": 4, "filler": false},
+      {"name": "Dungeons & Demon Castle Preparation", "episodes": 4, "filler": false},
+      {"name": "Red Gate", "episodes": 2, "filler": false}
+    ]
+  },
+  {
+    "title": "Cyberpunk: Edgerunners",
+    "arcs": [
+      {"name": "Street Kid & Sandevistan", "episodes": 3, "filler": false},
+      {"name": "Maine's Crew & Cyberpsychosis", "episodes": 4, "filler": false},
+      {"name": "Arasaka Tower & Moon", "episodes": 3, "filler": false}
+    ]
+  },
+  {
+    "title": "Assassination Classroom",
+    "arcs": [
+      {"name": "Class 3-E & Early Assassination Attempts", "episodes": 9, "filler": false},
+      {"name": "Baseball & Karasuma/Irina", "episodes": 5, "filler": false},
+      {"name": "Island Vacation", "episodes": 8, "filler": false},
+      {"name": "Cultural Festival", "episodes": 3, "filler": false},
+      {"name": "Reaper 2.0", "episodes": 5, "filler": false},
+      {"name": "Past Arc", "episodes": 4, "filler": false},
+      {"name": "School Trip & Civil War", "episodes": 7, "filler": false},
+      {"name": "Final Battle & Graduation", "episodes": 6, "filler": false}
+    ]
+  },
+  {
+    "title": "Re:ZERO -Starting Life in Another World-",
+    "arcs": [
+      {"name": "First Days in Lugunica", "episodes": 3, "filler": false},
+      {"name": "Roswaal Mansion", "episodes": 8, "filler": false},
+      {"name": "Royal Selection & White Whale", "episodes": 14, "filler": false},
+      {"name": "Sanctuary", "episodes": 12, "filler": false},
+      {"name": "Trial & Rescue", "episodes": 13, "filler": false}
+    ]
+  },
+  {
+    "title": "Kaguya-sama: Love Is War",
+    "arcs": [
+      {"name": "Student Council Daily Battles", "episodes": 12, "filler": false},
+      {"name": "Sports Festival & Election", "episodes": 12, "filler": false},
+      {"name": "Ishigami Past & Culture Festival Prep", "episodes": 8, "filler": false},
+      {"name": "Shuchiin Culture Festival", "episodes": 4, "filler": false},
+      {"name": "Dual Confessions", "episodes": 1, "filler": false}
+    ]
+  },
+  {
+    "title": "Dragon Ball",
+    "arcs": [
+      {"name": "Emperor Pilaf Saga", "episodes": 13, "filler": false},
+      {"name": "21st World Martial Arts Tournament", "episodes": 15, "filler": false},
+      {"name": "Red Ribbon Army Saga", "episodes": 39, "filler": false},
+      {"name": "Fortuneteller Baba Saga", "episodes": 16, "filler": false},
+      {"name": "22nd World Martial Arts Tournament", "episodes": 18, "filler": false},
+      {"name": "King Piccolo & 23rd Tournament", "episodes": 52, "filler": false}
+    ]
+  },
+  {
+    "title": "Dragon Ball Super",
+    "arcs": [
+      {"name": "Battle of Gods Saga", "episodes": 18, "filler": false},
+      {"name": "Resurrection 'F' Saga", "episodes": 9, "filler": false},
+      {"name": "Universe 6 Saga", "episodes": 19, "filler": false},
+      {"name": "Copy-Vegeta Arc", "episodes": 1, "filler": true},
+      {"name": "Future Trunks Saga", "episodes": 29, "filler": false},
+      {"name": "Universe Survival Saga", "episodes": 55, "filler": false}
+    ]
+  },
+  {
+    "title": "Blue Lock",
+    "arcs": [
+      {"name": "First Selection", "episodes": 11, "filler": false},
+      {"name": "Second Selection", "episodes": 13, "filler": false},
+      {"name": "U-20 Tryouts", "episodes": 3, "filler": false},
+      {"name": "Blue Lock Eleven vs. Japan U-20", "episodes": 11, "filler": false}
+    ]
+  },
+  {
+    "title": "Dandadan",
+    "arcs": [
+      {"name": "Turbo Granny", "episodes": 4, "filler": false},
+      {"name": "Acrobatic Silky", "episodes": 3, "filler": false},
+      {"name": "Serpoians & Taro", "episodes": 5, "filler": false}
+    ]
+  },
+  {
+    "title": "Neon Genesis Evangelion",
+    "arcs": [
+      {"name": "Early Angels & Unit-01", "episodes": 6, "filler": false},
+      {"name": "Asuka's Arrival & Sahaquiel", "episodes": 7, "filler": false},
+      {"name": "Bardiel, Zeruel & Psychological Breakdown", "episodes": 7, "filler": false},
+      {"name": "Instrumentality & Finale", "episodes": 6, "filler": false}
+    ]
+  },
+  {
+    "title": "JoJo's Bizarre Adventure",
+    "arcs": [
+      {"name": "Phantom Blood", "episodes": 9, "filler": false},
+      {"name": "Battle Tendency", "episodes": 17, "filler": false},
+      {"name": "Stardust Crusaders", "episodes": 48, "filler": false},
+      {"name": "Diamond Is Unbreakable", "episodes": 39, "filler": false},
+      {"name": "Golden Wind", "episodes": 39, "filler": false},
+      {"name": "Stone Ocean", "episodes": 38, "filler": false}
+    ]
+  },
+  {
+    "title": "Gintama",
+    "arcs": [
+      {"name": "Yorozuya Introductions & Early Comedy", "episodes": 57, "filler": false},
+      {"name": "Benizakura Arc", "episodes": 18, "filler": false},
+      {"name": "Yagyu Arc", "episodes": 25, "filler": false},
+      {"name": "Shinsengumi Crisis Arc", "episodes": 38, "filler": false},
+      {"name": "Yoshiwara in Flames Arc", "episodes": 71, "filler": false},
+      {"name": "Four Devas Arc", "episodes": 90, "filler": false},
+      {"name": "Shogun Assassination Arc", "episodes": 8, "filler": false},
+      {"name": "Farewell, Shinsengumi & Silver Soul Arc", "episodes": 60, "filler": false}
+    ]
+  },
+  {
+    "title": "Monster",
+    "arcs": [
+      {"name": "Heidelberg & Munich Beginnings", "episodes": 15, "filler": false},
+      {"name": "Journey Through Germany", "episodes": 18, "filler": false},
+      {"name": "Ruhenheim & Czech Border", "episodes": 17, "filler": false},
+      {"name": "Frankfurt & Berlin Investigations", "episodes": 16, "filler": false},
+      {"name": "Ruhenheim Finale", "episodes": 8, "filler": false}
+    ]
+  },
+  {
+    "title": "Berserk (1997)",
+    "arcs": [
+      {"name": "The Black Swordsman (Prologue)", "episodes": 1, "filler": false},
+      {"name": "Golden Age: Band of the Hawk", "episodes": 17, "filler": false},
+      {"name": "Golden Age: Eclipse", "episodes": 7, "filler": false}
+    ]
+  },
+  {
+    "title": "Rurouni Kenshin (1996)",
+    "arcs": [
+      {"name": "Tokyo Arc", "episodes": 27, "filler": false},
+      {"name": "Kyoto Arc", "episodes": 35, "filler": false},
+      {"name": "Feng Shui / Shimabara Filler Arc", "episodes": 16, "filler": true},
+      {"name": "Kenshin Past / Christian Clan Arc", "episodes": 6, "filler": true},
+      {"name": "Final Anime-Original Arc", "episodes": 10, "filler": true}
+    ]
+  },
+  {
+    "title": "Fairy Tail",
+    "arcs": [
+      {"name": "Macao & Daybreak", "episodes": 10, "filler": false},
+      {"name": "Phantom Lord", "episodes": 19, "filler": false},
+      {"name": "Loke & Tower of Heaven", "episodes": 19, "filler": false},
+      {"name": "Battle of Fairy Tail", "episodes": 20, "filler": false},
+      {"name": "Oracion Seis & Daphne Filler", "episodes": 7, "filler": true},
+      {"name": "Edolas", "episodes": 20, "filler": false},
+      {"name": "Tenrou Island", "episodes": 29, "filler": false},
+      {"name": "Key of the Starry Sky", "episodes": 26, "filler": true},
+      {"name": "Grand Magic Games", "episodes": 76, "filler": false},
+      {"name": "Tartaros", "episodes": 39, "filler": false},
+      {"name": "Avatar", "episodes": 12, "filler": false},
+      {"name": "Alvarez Empire", "episodes": 51, "filler": false}
+    ]
+  },
+  {
+    "title": "Dr. Stone",
+    "arcs": [
+      {"name": "Stone World Beginnings", "episodes": 13, "filler": false},
+      {"name": "Kingdom of Science", "episodes": 11, "filler": false},
+      {"name": "Stone Wars", "episodes": 11, "filler": false},
+      {"name": "Age of Exploration", "episodes": 11, "filler": false},
+      {"name": "Treasure Island", "episodes": 11, "filler": false}
+    ]
+  },
+  {
+    "title": "Vivy: Fluorite Eye's Song",
+    "arcs": [
+      {"name": "Sunrise Mission", "episodes": 3, "filler": false},
+      {"name": "Metal Float Incident", "episodes": 4, "filler": false},
+      {"name": "Toak Incident", "episodes": 3, "filler": false},
+      {"name": "Arayashiki & Singularity Finale", "episodes": 3, "filler": false}
+    ]
+  },
+  {
+    "title": "Psycho-Pass",
+    "arcs": [
+      {"name": "Public Safety Bureau & Early Cases", "episodes": 11, "filler": false},
+      {"name": "Shogo Makishima's Scheme", "episodes": 5, "filler": false},
+      {"name": "Sibyl System Confrontation", "episodes": 6, "filler": false}
+    ]
+  },
+  {
+    "title": "Made in Abyss",
+    "arcs": [
+      {"name": "Orth & Descent into the Abyss", "episodes": 8, "filler": false},
+      {"name": "Nanachi & Fourth Layer", "episodes": 5, "filler": false},
+      {"name": "Ido Front & Capital of the Unreturned", "episodes": 12, "filler": false}
+    ]
+  },
+  {
+    "title": "JoJo's Bizarre Adventure Part 7: Steel Ball Run (Manga-Struktur)",
+    "arcs": [
+      {"name": "San Diego Beach", "episodes": 11, "filler": false},
+      {"name": "Arizona Desert", "episodes": 13, "filler": false},
+      {"name": "Scary Monsters", "episodes": 6, "filler": false},
+      {"name": "True Man's World & Sugar Mountain", "episodes": 12, "filler": false},
+      {"name": "Tusk & Tubular Bells", "episodes": 7, "filler": false},
+      {"name": "Wrecking Ball", "episodes": 6, "filler": false},
+      {"name": "Civil War", "episodes": 6, "filler": false},
+      {"name": "Both Sides Now & Chocolate Disco", "episodes": 6, "filler": false},
+      {"name": "D4C (Dirty Deeds Done Dirt Cheap)", "episodes": 10, "filler": false},
+      {"name": "Ticket to Ride & Love Train", "episodes": 7, "filler": false},
+      {"name": "Ball Breaker", "episodes": 5, "filler": false},
+      {"name": "High Voltage", "episodes": 5, "filler": false},
+      {"name": "The World of Stars and Stripes (Epilogue)", "episodes": 1, "filler": false}
+    ]
+  },
+  {
+    "title": "Tokyo Revengers",
+    "arcs": [
+      {"name": "Toman", "episodes": 5, "filler": false},
+      {"name": "Moebius", "episodes": 7, "filler": false},
+      {"name": "Valhalla (Bloody Halloween)", "episodes": 12, "filler": false},
+      {"name": "Black Dragon (Christmas Showdown)", "episodes": 13, "filler": false},
+      {"name": "Tenjiku", "episodes": 13, "filler": false}
+    ]
+  },
+  {
+    "title": "Fire Force",
+    "arcs": [
+      {"name": "Introduction & Rookie Fire Soldier Games", "episodes": 7, "filler": false},
+      {"name": "Vs. Hibana & 1st Brigade", "episodes": 7, "filler": false},
+      {"name": "Asakusa", "episodes": 4, "filler": false},
+      {"name": "Netherworld", "episodes": 6, "filler": false},
+      {"name": "First Pillar & Haijima Industries", "episodes": 9, "filler": false},
+      {"name": "Chinese Peninsula Expedition", "episodes": 7, "filler": false},
+      {"name": "Joint Investigation & Stigma", "episodes": 8, "filler": false}
+    ]
+  },
+  {
+    "title": "Overlord",
+    "arcs": [
+      {"name": "The Undead King", "episodes": 4, "filler": false},
+      {"name": "The Dark Warrior", "episodes": 5, "filler": false},
+      {"name": "The Bloody Valkyrie", "episodes": 4, "filler": false},
+      {"name": "The Lizard Man Heroes", "episodes": 5, "filler": false},
+      {"name": "The Men in the Kingdom", "episodes": 8, "filler": false},
+      {"name": "The Invaders of the Large Tomb", "episodes": 8, "filler": false},
+      {"name": "The Ruler of Conspiracy & Two Leaders", "episodes": 5, "filler": false},
+      {"name": "The Caster of Destruction", "episodes": 4, "filler": false},
+      {"name": "The Craftsman of Dwarf", "episodes": 4, "filler": false},
+      {"name": "The Paladin of the Holy Kingdom", "episodes": 2, "filler": false},
+      {"name": "The Witch of the Falling Kingdom", "episodes": 3, "filler": false}
+    ]
+  },
+  {
+    "title": "That Time I Got Reincarnated as a Slime",
+    "arcs": [
+      {"name": "Status: Rimuru Tempest", "episodes": 8, "filler": false},
+      {"name": "Forest Disturbance (Orc Lord)", "episodes": 7, "filler": false},
+      {"name": "Demon Lord Milim & Charybdis", "episodes": 4, "filler": false},
+      {"name": "Ingrassia & Freedom Academy", "episodes": 5, "filler": false},
+      {"name": "Human-Monster Exchanges & Falmuth Invasion", "episodes": 12, "filler": false},
+      {"name": "Walpurgis Banquet", "episodes": 12, "filler": false},
+      {"name": "Saint-Monster Confrontation", "episodes": 11, "filler": false},
+      {"name": "Founding Festival", "episodes": 13, "filler": false}
+    ]
+  },
+  {
+    "title": "Mushoku Tensei: Jobless Reincarnation",
+    "arcs": [
+      {"name": "Childhood / Buena Village", "episodes": 4, "filler": false},
+      {"name": "Roa & Tutor Arc", "episodes": 4, "filler": false},
+      {"name": "Demon Continent (Dead End)", "episodes": 7, "filler": false},
+      {"name": "Millis & Shirone Kingdom", "episodes": 8, "filler": false},
+      {"name": "Quagmire & Ranoa Magic Academy", "episodes": 13, "filler": false},
+      {"name": "Begaritt Continent (Teleportation Labyrinth)", "episodes": 12, "filler": false}
+    ]
+  },
+  {
+    "title": "The Eminence in Shadow",
+    "arcs": [
+      {"name": "Shadow Garden & Alexia Kidnapping", "episodes": 5, "filler": false},
+      {"name": "Terrorist Attack on Midgar Academy", "episodes": 4, "filler": false},
+      {"name": "Holy Land Lindwurm", "episodes": 5, "filler": false},
+      {"name": "Bushin Festival", "episodes": 6, "filler": false},
+      {"name": "Lawless City & Blood Queen", "episodes": 3, "filler": false},
+      {"name": "Credit Crisis & Oriana Kingdom", "episodes": 9, "filler": false}
+    ]
+  },
+  {
+    "title": "Yu Yu Hakusho",
+    "arcs": [
+      {"name": "Spirit Detective Saga", "episodes": 25, "filler": false},
+      {"name": "Dark Tournament Saga", "episodes": 41, "filler": false},
+      {"name": "Chapter Black Saga", "episodes": 28, "filler": false},
+      {"name": "Three Kings Saga", "episodes": 18, "filler": false}
+    ]
+  },
+  {
+    "title": "Inuyasha",
+    "arcs": [
+      {"name": "Sacred Jewel & Early Companions", "episodes": 27, "filler": false},
+      {"name": "Naraku's Schemes & Tsubaki", "episodes": 27, "filler": false},
+      {"name": "Ryukotsusei & Bakusaiga Setup", "episodes": 20, "filler": false},
+      {"name": "Filler Block (Panther Tribe & Standalone)", "episodes": 27, "filler": true},
+      {"name": "Band of Seven (Shichinintai)", "episodes": 22, "filler": false},
+      {"name": "Mount Hakurei", "episodes": 3, "filler": false},
+      {"name": "Filler Block (Cultural Festival & Standalone)", "episodes": 10, "filler": true},
+      {"name": "Infant & Border to the Afterlife", "episodes": 31, "filler": false}
+    ]
+  },
+  {
+    "title": "Bungo Stray Dogs",
+    "arcs": [
+      {"name": "Armed Detective Agency Entrance", "episodes": 12, "filler": false},
+      {"name": "Dark Era", "episodes": 4, "filler": false},
+      {"name": "The Guild", "episodes": 9, "filler": false},
+      {"name": "Fifteen", "episodes": 3, "filler": false},
+      {"name": "Cannibalism", "episodes": 9, "filler": false},
+      {"name": "Untold Origins of the Detective Agency", "episodes": 3, "filler": false},
+      {"name": "Hunting Dogs & Sky Casino", "episodes": 10, "filler": false},
+      {"name": "Vampire Infection & Meursault", "episodes": 11, "filler": false}
+    ]
+  },
+  {
+    "title": "Bleach: Thousand-Year Blood War",
+    "arcs": [
+      {"name": "The Blood Warfare", "episodes": 13, "filler": false},
+      {"name": "The Separation", "episodes": 13, "filler": false},
+      {"name": "The Conflict", "episodes": 14, "filler": false}
+    ]
+  },
+  {
+    "title": "Oshi no Ko",
+    "arcs": [
+      {"name": "Prologue & Childhood", "episodes": 1, "filler": false},
+      {"name": "Entertainment World & Sweet Today", "episodes": 3, "filler": false},
+      {"name": "Dating Reality Show", "episodes": 4, "filler": false},
+      {"name": "First Concert (B-Komachi)", "episodes": 3, "filler": false},
+      {"name": "2.5D Stage Play (Tokyo Blade)", "episodes": 10, "filler": false},
+      {"name": "Private & Miyazaki", "episodes": 3, "filler": false}
+    ]
+  },
+  {
+    "title": "The Apothecary Diaries",
+    "arcs": [
+      {"name": "Rear Palace Mysteries", "episodes": 12, "filler": false},
+      {"name": "Outer Court & Lakan's Game", "episodes": 12, "filler": false}
+    ]
+  },
+  {
+    "title": "Kaiju No. 8",
+    "arcs": [
+      {"name": "Kaiju Transformation & Defense Force Exam", "episodes": 4, "filler": false},
+      {"name": "Sagamihara Neutralization Operation", "episodes": 3, "filler": false},
+      {"name": "Raid on Tachikawa Base", "episodes": 5, "filler": false}
+    ]
+  },
+  {
+    "title": "Hell's Paradise (Jigokuraku)",
+    "arcs": [
+      {"name": "Island Landing & Shinsenkyo", "episodes": 4, "filler": false},
+      {"name": "Lord Tensen Encounter", "episodes": 5, "filler": false},
+      {"name": "Horai Assault Setup", "episodes": 4, "filler": false}
+    ]
+  },
+  {
+    "title": "Mashle: Magic and Muscles",
+    "arcs": [
+      {"name": "Easton Magic Academy Enrollment", "episodes": 6, "filler": false},
+      {"name": "Magia Lupus", "episodes": 6, "filler": false},
+      {"name": "Divine Visionary Selection Exam", "episodes": 12, "filler": false}
+    ]
+  },
+  {
+    "title": "Parasyte: The Maxim",
+    "arcs": [
+      {"name": "Migi & Awakening", "episodes": 6, "filler": false},
+      {"name": "Shimada & School Incident", "episodes": 6, "filler": false},
+      {"name": "Tamura Reiko & City Hall Raid", "episodes": 8, "filler": false},
+      {"name": "Gotou Finale", "episodes": 4, "filler": false}
+    ]
+  },
+  {
+    "title": "Erased (Boku dake ga Inai Machi)",
+    "arcs": [
+      {"name": "First Revival & Kayo Hinazuki", "episodes": 5, "filler": false},
+      {"name": "Second Revival & Saving the Victims", "episodes": 5, "filler": false},
+      {"name": "Final Confrontation", "episodes": 2, "filler": false}
+    ]
+  },
+  {
+    "title": "The Promised Neverland",
+    "arcs": [
+      {"name": "Grace Field House Escape", "episodes": 12, "filler": false},
+      {"name": "Outside World & Shelter (Anime-Original Condensed)", "episodes": 11, "filler": false}
+    ]
+  },
+  {
+    "title": "Gurren Lagann",
+    "arcs": [
+      {"name": "Giha Village & Kamina's Journey", "episodes": 8, "filler": false},
+      {"name": "Teppelin Assault", "episodes": 8, "filler": false},
+      {"name": "Timeskip & Anti-Spiral Invasion", "episodes": 6, "filler": false},
+      {"name": "Super Galaxy Gurren Lagann", "episodes": 5, "filler": false}
+    ]
+  },
+  {
+    "title": "Kill la Kill",
+    "arcs": [
+      {"name": "Honnouji Academy & Elite Four", "episodes": 12, "filler": false},
+      {"name": "Tri-City Schools Raid & Ragyo", "episodes": 6, "filler": false},
+      {"name": "COVERS & Final Battle", "episodes": 6, "filler": false}
+    ]
+  },
+  {
+    "title": "Samurai Champloo",
+    "arcs": [
+      {"name": "Journey for the Sunflower Samurai", "episodes": 14, "filler": false},
+      {"name": "Elegy of Entrapment & Past Arcs", "episodes": 9, "filler": false},
+      {"name": "Evanescent Encounter", "episodes": 3, "filler": false}
+    ]
+  },
+  {
+    "title": "Trigun (1998)",
+    "arcs": [
+      {"name": "Humanoid Typhoon & Early Travels", "episodes": 11, "filler": false},
+      {"name": "Gung-Ho Guns", "episodes": 11, "filler": false},
+      {"name": "Knives & Final Showdown", "episodes": 4, "filler": false}
+    ]
+  },
+  {
+    "title": "Hellsing Ultimate",
+    "arcs": [
+      {"name": "Valentine Brothers & South America", "episodes": 3, "filler": false},
+      {"name": "Millennium & Rip van Winkle", "episodes": 2, "filler": false},
+      {"name": "Battle of London", "episodes": 5, "filler": false}
+    ]
+  },
+  {
+    "title": "Akame ga Kill!",
+    "arcs": [
+      {"name": "Night Raid Recruitment", "episodes": 8, "filler": false},
+      {"name": "Jaegers & Religious Path", "episodes": 10, "filler": false},
+      {"name": "Imperial Capital Revolution", "episodes": 6, "filler": false}
+    ]
+  },
+  {
+    "title": "Fate/Zero",
+    "arcs": [
+      {"name": "Fourth Holy Grail War Begins", "episodes": 13, "filler": false},
+      {"name": "Fall of Fuyuki & Grail Finale", "episodes": 12, "filler": false}
+    ]
+  },
+  {
+    "title": "Fate/stay night: Unlimited Blade Works",
+    "arcs": [
+      {"name": "Fifth Holy Grail War & Caster", "episodes": 12, "filler": false},
+      {"name": "Archer's Ideal & Gilgamesh", "episodes": 13, "filler": false}
+    ]
+  },
+  {
+    "title": "Violet Evergarden",
+    "arcs": [
+      {"name": "Auto Memory Doll Training & Early Letters", "episodes": 7, "filler": false},
+      {"name": "Gilbert's Fate & War Memories", "episodes": 3, "filler": false},
+      {"name": "Frontline & Peace Treaty", "episodes": 3, "filler": false}
+    ]
+  },
+  {
+    "title": "Your Lie in April",
+    "arcs": [
+      {"name": "Meeting Kaori & Return to Piano", "episodes": 11, "filler": false},
+      {"name": "Gala Concert & Final Performance", "episodes": 11, "filler": false}
+    ]
+  },
+  {
+    "title": "Clannad & Clannad: After Story",
+    "arcs": [
+      {"name": "Fuko & Kotomi Arcs", "episodes": 14, "filler": false},
+      {"name": "Drama Club & Nagisa", "episodes": 9, "filler": false},
+      {"name": "After Story: Adulthood & Family", "episodes": 24, "filler": false}
+    ]
+  },
+  {
+    "title": "Toradora!",
+    "arcs": [
+      {"name": "Matchmaking Pact & Summer Trip", "episodes": 10, "filler": false},
+      {"name": "Cultural Festival & Student Council", "episodes": 6, "filler": false},
+      {"name": "Christmas Party & Ski Trip", "episodes": 9, "filler": false}
+    ]
+  },
+  {
+    "title": "Horimiya",
+    "arcs": [
+      {"name": "Secret Sides & Confession", "episodes": 7, "filler": false},
+      {"name": "School Life & Graduation", "episodes": 6, "filler": false}
+    ]
+  },
+  {
+    "title": "Fruits Basket (2019)",
+    "arcs": [
+      {"name": "Sohma Family Introduction", "episodes": 25, "filler": false},
+      {"name": "Beach House & Akito's Curse", "episodes": 25, "filler": false},
+      {"name": "Breaking the Zodiac Curse", "episodes": 13, "filler": false}
+    ]
+  },
+  {
+    "title": "Bocchi the Rock!",
+    "arcs": [
+      {"name": "Joining Kessoku Band", "episodes": 4, "filler": false},
+      {"name": "STARRY Audition & First Live", "episodes": 4, "filler": false},
+      {"name": "Shuka High School Festival", "episodes": 4, "filler": false}
+    ]
+  },
+  {
+    "title": "KonoSuba: God's Blessing on This Wonderful World!",
+    "arcs": [
+      {"name": "Axel & Destroyer", "episodes": 10, "filler": false},
+      {"name": "Trial, Keele's Dungeon & Alcanretia", "episodes": 10, "filler": false},
+      {"name": "Royal Capital & Alderp", "episodes": 11, "filler": false}
+    ]
+  },
+  {
+    "title": "No Game No Life",
+    "arcs": [
+      {"name": "Disboard & Coronation of Elkia", "episodes": 4, "filler": false},
+      {"name": "Jibril & Warbeast Challenge", "episodes": 8, "filler": false}
+    ]
+  },
+  {
+    "title": "The Rising of the Shield Hero",
+    "arcs": [
+      {"name": "Betrayal & First Waves", "episodes": 12, "filler": false},
+      {"name": "Church of the Three Heroes & Cal Mira", "episodes": 13, "filler": false},
+      {"name": "Spirit Tortoise & Other World", "episodes": 13, "filler": false},
+      {"name": "Fallen Heroes & Phoenix Prep", "episodes": 12, "filler": false}
+    ]
+  },
+  {
+    "title": "86 (Eighty-Six)",
+    "arcs": [
+      {"name": "Spearhead Squadron & Republic of San Magnolia", "episodes": 11, "filler": false},
+      {"name": "Federacy of Giad & Morpho Operation", "episodes": 12, "filler": false}
+    ]
+  },
+  {
+    "title": "Summertime Rendering",
+    "arcs": [
+      {"name": "Hitogashima Shadow Mystery", "episodes": 12, "filler": false},
+      {"name": "Haine & Final Loop", "episodes": 13, "filler": false}
+    ]
+  },
+  {
+    "title": "Classroom of the Elite",
+    "arcs": [
+      {"name": "Uninhabited Island Exam (Year 1)", "episodes": 12, "filler": false},
+      {"name": "Cruise Ship, Sports Festival & Rooftop", "episodes": 13, "filler": false},
+      {"name": "Mixed Training Camp & Year 1 Finals", "episodes": 13, "filler": false}
+    ]
+  },
+  {
+    "title": "Kuroko's Basketball",
+    "arcs": [
+      {"name": "Interhigh Preliminaries", "episodes": 25, "filler": false},
+      {"name": "Winter Cup Preliminaries & Quarterfinals", "episodes": 25, "filler": false},
+      {"name": "Winter Cup Semifinals & Finals (Rakuzan)", "episodes": 25, "filler": false}
+    ]
+  },
+  {
+    "title": "Hajime no Ippo",
+    "arcs": [
+      {"name": "Pro Test & Rookie King Tournament", "episodes": 38, "filler": false},
+      {"name": "Class A Tournament & Date Eiji", "episodes": 20, "filler": false},
+      {"name": "Japanese Featherweight Title (Sendo)", "episodes": 17, "filler": false}
+    ]
+  },
+  {
+    "title": "Slam Dunk",
+    "arcs": [
+      {"name": "Shohoku Team Formation", "episodes": 20, "filler": false},
+      {"name": "Interhigh Kanagawa Preliminaries", "episodes": 39, "filler": false},
+      {"name": "Final League (Kainan & Ryonan)", "episodes": 42, "filler": false}
+    ]
+  },
+  {
+    "title": "Pluto",
+    "arcs": [
+      {"name": "Murders of the Seven Great Robots", "episodes": 4, "filler": false},
+      {"name": "Bora & Truth of Pluto", "episodes": 4, "filler": false}
+    ]
+  },
+  {
+    "title": "Odd Taxi",
+    "arcs": [
+      {"name": "Missing Girl Investigation", "episodes": 8, "filler": false},
+      {"name": "Dobu's Heist & Truth Reveal", "episodes": 5, "filler": false}
+    ]
+  },
+  {
+    "title": "Death Parade",
+    "arcs": [
+      {"name": "Quindecim Judgments", "episodes": 7, "filler": false},
+      {"name": "Chiyuki's Memories & Decim's Awakening", "episodes": 5, "filler": false}
+    ]
+  },
+  {
+    "title": "Soul Eater",
+    "arcs": [
+      {"name": "DWMA & Crona", "episodes": 24, "filler": false},
+      {"name": "Kishin Revival & Brew", "episodes": 14, "filler": false},
+      {"name": "Baba Yaga Castle (Anime-Original Ending)", "episodes": 13, "filler": true}
+    ]
+  },
+  {
+    "title": "Noragami",
+    "arcs": [
+      {"name": "Stray God Yato & Yukine", "episodes": 9, "filler": false},
+      {"name": "Rabo (Anime-Original)", "episodes": 3, "filler": true},
+      {"name": "Bishamon Arc", "episodes": 6, "filler": false},
+      {"name": "Ebisu & Underworld Arc", "episodes": 7, "filler": false}
+    ]
+  },
+  {
+    "title": "Blue Exorcist",
+    "arcs": [
+      {"name": "True Cross Academy", "episodes": 15, "filler": false},
+      {"name": "Gehenna Gate (Anime-Original)", "episodes": 10, "filler": true},
+      {"name": "Kyoto Impure King", "episodes": 12, "filler": false},
+      {"name": "Shimane Illuminati", "episodes": 12, "filler": false}
+    ]
+  },
+  {
+    "title": "Seven Deadly Sins",
+    "arcs": [
+      {"name": "Kingdom Infiltration", "episodes": 24, "filler": false},
+      {"name": "Ten Commandments", "episodes": 24, "filler": false},
+      {"name": "Holy War & Demon King", "episodes": 48, "filler": false}
+    ]
+  },
+  {
+    "title": "Dororo (2019)",
+    "arcs": [
+      {"name": "Hyakkimaru's Early Demon Hunts", "episodes": 12, "filler": false},
+      {"name": "Daigo's Fall & Final Demons", "episodes": 12, "filler": false}
+    ]
+  },
+  {
+    "title": "Devilman Crybaby",
+    "arcs": [
+      {"name": "Sabbath & Devilman Awakening", "episodes": 5, "filler": false},
+      {"name": "Demon Apocalypse & Satan", "episodes": 5, "filler": false}
+    ]
+  },
+  {
+    "title": "Magi: The Labyrinth of Magic & Kingdom of Magic",
+    "arcs": [
+      {"name": "Balbadd & Sindria", "episodes": 25, "filler": false},
+      {"name": "Magnostadt Academy & Medium", "episodes": 25, "filler": false}
+    ]
+  },
+  {
+    "title": "D.Gray-man",
+    "arcs": [
+      {"name": "Black Order & Early Exorcist Missions", "episodes": 51, "filler": false},
+      {"name": "Edo & Noah's Ark", "episodes": 52, "filler": false}
+    ]
+  },
+  {
+    "title": "Detective Conan (Case Closed)",
+    "arcs": [
+      {"name": "Shrinking & Haibara Introduction", "episodes": 175, "filler": false},
+      {"name": "Vermouth Arc", "episodes": 249, "filler": false},
+      {"name": "Kir Arc", "episodes": 84, "filler": false},
+      {"name": "Bourbon Arc", "episodes": 275, "filler": false},
+      {"name": "Rum Arc (Ongoing)", "episodes": 357, "filler": false}
+    ]
+  }
+]
+</script>
+<script>
+const I={
+ anime:'<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 4h10a5 5 0 015 5v6a5 5 0 01-5 5H7a5 5 0 01-5-5V9a5 5 0 015-5zm3 4.8v6.4c0 .8.9 1.3 1.6.9l4.8-3.2c.6-.4.6-1.4 0-1.8l-4.8-3.2c-.7-.4-1.6.1-1.6.9z"/></svg>',
+ manga:'<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 5.5C2 4.700 2.600 4.200 3.400 4.100 6.400 3.800 9 4.500 11 6v14c-2.200-1.300-4.800-1.800-7.700-1.500-.7.100-1.300-.5-1.300-1.200zM22 5.500c0-.8-.6-1.300-1.400-1.400C17.600 3.800 15 4.500 13 6v14c2.200-1.300 4.800-1.800 7.700-1.500.7.1 1.300-.5 1.300-1.200z"/></svg>',
+ user:'<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.500a5 5 0 110 10 5 5 0 010-10zM12 14c5 0 8.5 2.500 9 6 .1.800-.5 1.500-1.300 1.500H4.300C3.500 21.500 2.900 20.800 3 20c.5-3.500 4-6 9-6z"/></svg>',
+ plus:'<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10.700 5a1.3 1.3 0 012.6 0v5.700H19a1.3 1.3 0 010 2.600h-5.700V19a1.3 1.3 0 01-2.6 0v-5.700H5a1.3 1.3 0 010-2.600h5.700z"/></svg>',
+ minus:'<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 10.700h14a1.3 1.3 0 010 2.600H5a1.3 1.3 0 010-2.600z"/></svg>',
+ edit:'<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M15.500 3.800a2.400 2.400 0 013.4 0l1.3 1.3a2.400 2.400 0 010 3.400L18.800 10 14 5.200zM12.900 6.300l4.800 4.800-8.500 8.500-4.800 1c-.6.1-1.100-.4-1-1l1-4.800z"/></svg>',
+ star:'<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.800l2.700 5.600 6.100.9-4.4 4.3 1 6.100L12 16.800l-5.4 2.900 1-6.100-4.4-4.3 6.100-.9z"/></svg>'
+};
+I.star=I.star.replace('<svg','<svg style="width:12px;height:12px;fill:currentColor"');
+const ST={watching:['Aktiv',"#6ee7b7"],planned:['Geplant',"#a78bfa"],paused:['Pausiert',"#fcd34d"],done:['Fertig',"#67e8f9"],dropped:['Abgebrochen',"#fb7185"]};
+const KIND={anime:{name:'Anime',unit:'Folgen',one:'Folge',part:'Staffel',parts:'Staffeln / Arcs',ico:I.anime},manga:{name:'Manga',unit:'Kapitel',one:'Kapitel',part:'Band',parts:'Bände / Arcs',ico:I.manga}};
+let P=[],M=[],SK='anime',CT=false;
+function done(x){return x.status=='done'||(x.total>0&&x.cur>=x.total)}
+function arcOf(x){if(!x.parts||!x.parts.length)return -1;let r=x.cur+1;for(let i=0;i<x.parts.length;i++){if(r<=x.parts[i])return i;r-=x.parts[i]}return x.parts.length-1}
+function rz(f,m,cb){if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,m/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.75))};im.src=r.result};r.readAsDataURL(f)}
+function togK(b){CT=!CT;b.classList.toggle('on')}
+function togF(i,b){M[i].filler=!M[i].filler;b.classList.toggle('on')}
+function pos(x,K){if(done(x)||x.status=='planned')return '';if(x.unit=='band')return 'Band '+(x.cur+1);if(!x.parts||!x.parts.length)return K.one+' '+(x.cur+1);let r=x.cur+1;for(let i=0;i<x.parts.length;i++){if(r<=x.parts[i])return ((x.meta&&x.meta[i]&&x.meta[i].name)||K.part+' '+(i+1))+', '+K.one+' '+(x.cont?x.cur+1:r);r-=x.parts[i]}return ''}
+function renderParts(){const K=KIND[SK];while(M.length<P.length)M.push({name:'',cover:'',filler:false});M.length=P.length;$('pg').innerHTML=P.map((v,i)=>{const m=M[i];return `<div class="pt"><div class="pc"><input placeholder="${K.part} ${i+1}" value="${esc(m.name)}" oninput="M[${i}].name=this.value"><div class="row"><input type="number" min="0" value="${v}" oninput="P[${i}]=Math.max(0,+this.value||0);sumP()">${SK=='anime'?`<button type="button" class="chip fl ${m.filler?'on':''}" onclick="togF(${i},this)">Filler</button>`:''}</div></div></div>`}).join('');sumP()}
+function sumP(){const n=$('f_n');if(P.length){n.value=P.reduce((a,b)=>a+b,0);n.disabled=true}else n.disabled=false}
+function setP(v){v=Math.min(60,Math.max(0,+v||0));while(P.length>v)P.pop();while(P.length<v)P.push(P.length?P[P.length-1]:0);renderParts()}
+function fillP(v){v=Math.max(0,+v||0);P=P.map(()=>v);renderParts()}
+let S={name:'Gast',anime:[],manga:[],tab:'anime',filter:{anime:'all',manga:'all'},q:{anime:'',manga:''}};
+try{const r=localStorage.getItem('trk1');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem('trk1',JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* Lichtbrechung am Rand: nur Chromium kann SVG-Filter in backdrop-filter */
+const LG={};
+function lg(){
+ if(!navigator.userAgentData||matchMedia('(prefers-reduced-transparency:reduce),(prefers-contrast:more)').matches)return;
+ document.querySelectorAll('.dock,.lt .ib,#q').forEach(el=>{
+  const w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;const id='lg'+w+'x'+h;
+  if(!LG[id]){
+   const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),d=g.createImageData(w,h),r=h/2,B=Math.min(20,r);
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const dx=x+.5-Math.min(w-r,Math.max(r,x+.5)),dy=y+.5-r,l=Math.hypot(dx,dy),k=Math.pow(Math.max(0,1-Math.max(0,r-l)/B),2),i=(y*w+x)*4;
+    d.data[i]=128-(l?dx/l:0)*k*127;d.data[i+1]=128-(l?dy/l:0)*k*127;d.data[i+2]=128;d.data[i+3]=255}
+   g.putImageData(d,0,0);
+   document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="${c.toDataURL()}" width="${w}" height="${h}" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter></svg>`);
+   LG[id]=1}
+  el.style.backdropFilter=`url(#${id}) blur(1px) saturate(190%) brightness(1.08)`})
+}
+addEventListener('resize',lg);
+function dock(){
+ requestAnimationFrame(lg);
+ const T={anime:'Anime',manga:'Manga',user:'Profil'},d=$('dk');
+ if(!d.children.length)d.innerHTML='<i class="ind"></i>'+Object.keys(T).map(k=>`<button class="dk" data-k="${k}" onclick="go('${k}')">${I[k]}<span>${T[k]}</span></button>`).join('');
+ d.querySelectorAll('.dk').forEach((e,i)=>{const on=e.dataset.k==S.tab;e.classList.toggle('on',on);if(on)d.firstChild.style.transform=`translateX(${i*82}px)`})
+}
+function go(t){S.tab=t;save();render()}
+
+function render(){
+ dock();
+ if(S.tab=='user')return profile();
+ const k=S.tab,K=KIND[k],f=S.filter[k],q=S.q[k].toLowerCase();
+ $('app').innerHTML=`<div class="lt"><h1>${K.name}</h1><button class="ib ac" onclick="sheet('${k}')" aria-label="Hinzufügen">${I.plus}</button></div><div class="sub">${S[k].length} Einträge</div>
+ <div class="row"><input id="q" placeholder="Suchen" value="${esc(S.q[k])}" oninput="S.q['${k}']=this.value;list()"></div>
+ <div class="chips">${[['all','Alle'],...Object.entries(ST).map(([a,b])=>[a,b[0]])].map(([a,b])=>`<div class="chip ${f==a?'on':''}" onclick="S.filter['${k}']='${a}';save();render()">${b}</div>`).join('')}</div>
+ <div id="list"></div>`;
+ list()
+}
+function list(){
+ const k=S.tab,K=KIND[k],f=S.filter[k],q=S.q[k].toLowerCase();
+ const OR={watching:0,paused:1,dropped:2,planned:3,done:4};
+ const l=S[k].filter(x=>(f=='all'||x.status==f)&&x.title.toLowerCase().includes(q)).sort((a,b)=>OR[a.status]-OR[b.status]);
+ $('list').innerHTML=l.length?l.map(x=>{
+  const p=x.total?Math.min(100,x.cur/x.total*100):(x.cur?100:0),s=ST[x.status],ps=pos(x,K),ai=arcOf(x),mt=ai>=0&&x.meta?x.meta[ai]:null,cv=x.cover;
+  return `<div class="card g it">${cv?`<img class="cv" src="${cv}" alt="">`:`<div class="cv ph">${K.ico}</div>`}<div class="ct"><div class="hd"><div class="t">${esc(x.title)}</div>${x.score?`<span class="sc">${I.star}${x.score}</span>`:''}<button class="ib sm" onclick="sheet('${k}','${x.id}')">${I.edit}</button></div>
+  <div class="meta"><span><i class="dot" style="background:${s[1]}"></i>${s[0]}</span>${ps?`<span>${ps}</span>`:''}${k=='anime'&&mt&&mt.filler&&!done(x)&&x.status!='planned'?`<span class="tg">Filler</span>`:''}</div>
+  <div class="ft"><div class="bar"><i style="width:${p}%"></i></div><button class="ib sm" onclick="step('${x.id}',-1)">${I.minus}</button><button class="ib sm" onclick="step('${x.id}',1)">${I.plus}</button></div></div></div>`}).join('')
+ :`<div class="empty g card">${K.ico}<div>Noch nichts hier</div></div>`
+}
+function step(id,d){
+ const x=S[S.tab].find(a=>a.id==id);if(!x)return;
+ if(x.status=='planned'){if(d>0){x.status='watching';save();list()}return}
+ x.cur=Math.max(0,x.cur+d);delete x.watched;
+ if(x.total&&x.cur>=x.total){x.cur=x.total;x.status='done'}
+ else if(x.status=='planned'&&x.cur>0)x.status='watching';
+ else if(x.status=='done'&&(!x.total||x.cur<x.total))x.status='watching';
+ save();list()
+}
+function sheet(k,id){
+ const K=KIND[k],x=id?S[k].find(a=>a.id==id):{title:'',cur:0,total:'',status:'planned',score:''};SK=k;U=x.unit||'';CT=!!x.cont;P=(x.parts||[]).slice();CV=x.cover||'';M=(x.meta||[]).map(m=>Object.assign({},m));
+ $('sh').innerHTML=`<h2>${id?'Bearbeiten':K.name+' hinzufügen'}</h2>
+ <div><div class="lb">Titel</div><input id="f_t" value="${esc(x.title)}" ${!id?'oninput="sug(this.value)" autocomplete="off"':''}><div id="sg" class="chips" style="flex-wrap:wrap;overflow:visible;margin:8px 0 0"></div></div>
+ <div class="g2"><div><div class="lb" id="lc">${K.unit} gesehen</div><input id="f_c" type="number" min="0" value="${x.cur}"></div>
+ <div><div class="lb" id="ln">${K.unit} gesamt</div><input id="f_n" type="number" min="0" value="${x.total}" ${P.length?'disabled':''}></div></div>
+ <details class="dt" ${P.length?'open':''}><summary>Aufbau: ${K.parts} und ${K.unit}</summary><div class="g2" style="margin-top:10px"><div><div class="lb">Anzahl ${K.parts}</div><input id="f_p" type="number" min="0" max="60" value="${P.length||''}" oninput="setP(this.value)"></div><div><div class="lb">${K.unit} pro ${K.part}</div><input id="f_all" type="number" min="0" placeholder="für alle" oninput="fillP(this.value)"></div></div>${k=='manga'?`<button type="button" class="chip fl ${CT?'on':''}" style="margin-top:10px" onclick="togK(this)">Kapitel fortlaufend zählen</button>`:''}<div class="pg" id="pg"></div></details>
+ <div class="g2"><div><div class="lb">Status</div><select id="f_s">${Object.entries(ST).map(([a,b])=>`<option value="${a}" ${x.status==a?'selected':''}>${b[0]}</option>`).join('')}</select></div>
+ <div><div class="lb">Bewertung (1 bis 10)</div><input id="f_r" type="number" min="1" max="10" value="${x.score}"></div></div>
+ <div class="row" style="gap:12px"><div id="cvp"></div><div style="flex:1;display:grid;gap:8px"><label class="btn" style="text-align:center;cursor:pointer"><span id="cvl">Cover hinzufügen</span><input type="file" accept="image/*" hidden onchange="pickC(this)"></label><button class="btn" id="cvr" onclick="CV='';showC()">Cover entfernen</button></div></div>
+ <div class="g2">${id?`<button class="btn d" onclick="del('${k}','${id}')">Löschen</button>`:`<button class="btn" onclick="closeS()">Abbrechen</button>`}<button class="btn p" onclick="commit('${k}','${id||''}')">Speichern</button></div>`;renderParts();showC();unitUI();
+ $('ov').classList.add('on')
+}
+let PRE=[],EMB=[];
+function conv(x){
+ let e=[],m=null;
+ if(Array.isArray(x.arcs)&&x.arcs.length){
+  const a=x.arcs;
+  e=a.map((r,i)=>{if(+r.episodes>0)return +r.episodes;const st=+r.startEpisode||0,n=i<a.length-1?(+a[i+1].startEpisode||0):(+r.endEpisode||0)+1;return Math.max(0,n-st)});
+  m=a.map(r=>({name:String(r.name||'').slice(0,60),cover:'',filler:!!r.filler}));
+ }else if(Array.isArray(x.episodesPerSeason))e=x.episodesPerSeason.map(n=>Math.max(0,+n||0));
+ else if(+x.totalEpisodes>0)e=[+x.totalEpisodes];
+ return{n:String(x.title||''),al:String(x.alias||''),e:e.slice(0,60),m}
+}
+const MP=[{n:'One Piece',al:'',e:[],m:null,k:'manga',v:113}];let U='';
+function setPre(d){PRE=(Array.isArray(d)?d:[]).filter(x=>x&&typeof x.title=='string'&&x.title.trim()).map(conv).filter(p=>p.e.length).concat(MP)}
+function loadPre(){
+ try{EMB=JSON.parse($('pdb').textContent)}catch(e){}
+ let d=null;try{const r=localStorage.getItem('trk_pre');if(r)d=JSON.parse(r)}catch(e){}
+ setPre(d||EMB);
+}
+function impP(){
+ $('sh').innerHTML=`<h2>Presets laden</h2><div class="sub" style="margin:0">presets.json oder .txt auswählen. Aktuell: ${PRE.length-MP.length} Anime-Presets.</div><input type="file" accept=".json,.txt,application/json,text/plain" onchange="readP(this)"><div id="pe" class="sub" style="margin:0;color:var(--er)"></div><button class="btn" onclick="closeS()">Schließen</button>`;
+ $('ov').classList.add('on')
+}
+function readP(i){
+ const f=i.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;const p=d.filter(x=>x&&typeof x.title=='string'&&x.title.trim()).map(conv).filter(x=>x.e.length);if(!p.length)throw 0;try{localStorage.setItem('trk_pre',JSON.stringify(d))}catch(e){}PRE=p.concat(MP);closeS();render()}catch(e){$('pe').textContent='Datei ungültig. Erwartet wird eine Liste mit title und arcs oder episodesPerSeason.'}};
+ r.readAsText(f)
+}
+function resP(){try{localStorage.removeItem('trk_pre')}catch(e){}setPre(EMB);render()}
+let CV='';
+const nz=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'');
+function unitUI(){const b=U=='band',K=KIND[SK];$('lc').textContent=b?'Bände gelesen':K.unit+' gesehen';$('ln').textContent=b?'Bände gesamt':K.unit+' gesamt';document.querySelector('.dt').style.display=b?'none':''}
+function sug(v){
+ const q=nz(v),g=$('sg');if(q.length<2){g.innerHTML='';return}
+ const ex=PRE.findIndex(p=>(p.k||'anime')==SK&&(nz(p.n)==q||(p.al&&nz(p.al)==q)));
+ if(ex<0&&U){U='';$('f_n').value='';unitUI()}
+ if(ex>=0)applyP(ex,true);
+ const m=[];PRE.forEach((p,i)=>{if((p.k||'anime')==SK&&m.length<6&&(nz(p.n).includes(q)||(p.al&&nz(p.al).includes(q))))m.push(i)});
+ g.innerHTML=m.map(i=>`<div class="chip" onclick="applyP(${i})">${esc(PRE[i].n)}</div>`).join('')
+}
+function applyP(i,keep){
+ const p=PRE[i];if(!keep){$('f_t').value=p.n;$('sg').innerHTML=''}
+ U=p.v?'band':'';if(p.v){P=[];M=[];$('f_p').value='';renderParts();$('f_n').value=p.v;unitUI();return}
+ unitUI();P=p.e.slice();M=p.m?p.m.map(m=>Object.assign({},m)):[];$('f_p').value=P.length;$('f_all').value='';document.querySelector('.dt').open=true;renderParts()
+}
+function showC(){
+ $('cvp').innerHTML=CV?`<img class="cv" src="${CV}" alt="">`:`<div class="cv ph">${KIND[SK].ico}</div>`;
+ $('cvl').textContent=CV?'Cover ändern':'Cover hinzufügen';$('cvr').style.display=CV?'':'none'
+}
+function pickC(i){
+ const f=i.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,360/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);CV=c.toDataURL('image/jpeg',.8);showC()};im.src=r.result};
+ r.readAsDataURL(f)
+}
+function closeS(){delete $('sh').dataset.c;$('ov').classList.remove('on')}
+function commit(k,id){
+ const t=$('f_t').value.trim();if(!t){$('f_t').focus();return}
+ const o={unit:U,title:t,cur:Math.max(0,+$('f_c').value||0),total:P.length?P.reduce((a,b)=>a+b,0):Math.max(0,+$('f_n').value||0),parts:P.slice(),cont:CT,cover:CV,meta:M.map(m=>({name:(m.name||'').trim(),cover:'',filler:!!m.filler})),status:$('f_s').value,score:Math.min(10,Math.max(0,+$('f_r').value||0))||''};
+ if(id)Object.assign(S[k].find(a=>a.id==id),o);else S[k].unshift(Object.assign({id:Date.now().toString(36)},o));
+ save();closeS();render()
+}
+function del(k,id){
+ if(!$('sh').dataset.c){$('sh').dataset.c=1;const b=$('sh').querySelector('.btn.d');b.textContent='Wirklich löschen?';return}
+ S[k]=S[k].filter(a=>a.id!=id);delete $('sh').dataset.c;save();closeS();render()
+}
+$('ov').addEventListener('click',e=>{if(e.target.id=='ov')closeS()});
+
+function profile(){
+ const a=S.anime,m=S.manga,c=(l,s)=>l.filter(x=>x.status==s).length;
+ const eps=a.reduce((n,x)=>n+x.cur,0),chs=m.filter(x=>x.unit!='band').reduce((n,x)=>n+x.cur,0),vols=m.filter(x=>x.unit=='band').reduce((n,x)=>n+x.cur,0);
+ const all=[...a,...m].filter(x=>x.score),avg=all.length?(all.reduce((n,x)=>n+x.score,0)/all.length).toFixed(1):'–';
+ const st=(b,l)=>`<div class="stat g"><b>${b}</b><span>${l}</span></div>`;
+ $('app').innerHTML=`<h1>Profil</h1>
+ <div class="card g" style="padding:22px"><div class="av">${esc((S.name[0]||'G').toUpperCase())}</div>
+ <div class="lb">Name</div><input value="${esc(S.name)}" oninput="S.name=this.value;save();document.querySelector('.av').textContent=(this.value[0]||'G').toUpperCase()"></div>
+ <div class="g2" style="margin-bottom:10px">${st(eps,'Folgen gesehen')}${st(chs,'Kapitel gelesen')}${vols?st(vols,'Bände gelesen'):''}${st(c(a,'done')+c(m,'done'),'Abgeschlossen')}${st(avg,'Ø Bewertung')}</div>
+ <div class="g2"><button class="btn" onclick="exp()">Exportieren</button><button class="btn" onclick="imp()">Importieren</button></div><div class="g2" style="margin-top:10px"><button class="btn" onclick="impP()">Presets laden</button><button class="btn" onclick="resP()">Presets zurücksetzen</button></div><button class="btn d" id="rs" style="width:100%;margin-top:10px" onclick="reset()">Alles löschen</button>
+ <p class="sub" style="margin-top:14px">Alle Daten liegen nur lokal in diesem Browser.</p>`
+}
+const SO={done:'completed',watching:'watching',planned:'planned',paused:'paused',dropped:'dropped'};
+const SI={completed:'done',complete:'done',done:'done',finished:'done',watching:'watching',reading:'watching',planned:'planned',plan_to_watch:'planned',plan_to_read:'planned',paused:'paused',on_hold:'paused',dropped:'dropped'};
+function out(x){
+ const P=x.parts&&x.parts.length?x.parts:[x.total||x.cur||0];
+ let w={},r=x.cur;
+ const ok=x.watched&&Object.keys(x.watched).length==P.length&&Object.values(x.watched).reduce((n,a)=>n+a.length,0)==x.cur;
+ if(ok)w=x.watched;else P.forEach((n,i)=>{const c=Math.min(r,n);w[i]=Array.from({length:c},(_,j)=>j+1);r-=c});
+ return Object.assign({id:x.id,name:x.title},x.unit?{unit:x.unit}:{},x.cover?{cover:x.cover}:{},{seasonCount:P.length,episodesPerSeason:P,watched:w,status:SO[x.status]||'planned'},x.score?{score:x.score}:{},x.cont?{continuous:true}:{},x.meta&&x.meta.some(m=>m.name||m.cover||m.filler)?{arcs:x.meta.map(m=>({name:m.name||'',cover:m.cover||'',filler:!!m.filler}))}:{})
+}
+async function cp(){
+ const t=$('ex'),b=$('cpb');let ok=false;
+ try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){try{t.focus();t.select();t.setSelectionRange(0,t.value.length);ok=document.execCommand('copy')}catch(e2){}}
+ b.textContent=ok?'Kopiert':'Nicht möglich';setTimeout(()=>{b.textContent='Alles kopieren'},2000)
+}
+function exp(){
+ const t=JSON.stringify({profileName:S.name,animes:S.anime.map(out),mangas:S.manga.map(out)},null,1);
+ $('sh').innerHTML=`<h2>Export</h2><div class="sub" style="margin:0">Text kopieren und sichern.</div><textarea id="ex" readonly style="height:200px;background:var(--glass);border:1px solid var(--line);color:var(--tx);border-radius:14px;padding:12px;font:12px monospace">${esc(t)}</textarea><div class="g2"><button class="btn p" id="cpb" onclick="cp()">Alles kopieren</button><button class="btn" onclick="closeS()">Schließen</button></div>`;
+ $('ov').classList.add('on')
+}
+function imp(){
+ $('sh').innerHTML=`<h2>Import</h2><div class="sub" style="margin:0">Exportierten Text einfügen oder Datei wählen.</div><textarea id="f_j" style="height:160px;background:var(--glass);border:1px solid var(--line);color:var(--tx);border-radius:14px;padding:12px;font:12px monospace"></textarea><input type="file" id="f_f" accept=".json,.txt,application/json,text/plain" onchange="readF(this)"><div id="ie" class="sub" style="margin:0;color:var(--er)"></div><div class="g2"><button class="btn" onclick="doImp('merge')">Zusammenführen</button><button class="btn p" onclick="doImp('replace')">Ersetzen</button></div><button class="btn" onclick="closeS()">Abbrechen</button>`;
+ $('ov').classList.add('on')
+}
+function readF(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('f_j').value=r.result};r.readAsText(f)}
+function clean(l){
+ return (Array.isArray(l)?l:[]).filter(x=>x&&((typeof x.name=='string'&&x.name.trim())||(typeof x.title=='string'&&x.title.trim()))).map(x=>{
+  let parts=Array.isArray(x.episodesPerSeason)?x.episodesPerSeason:Array.isArray(x.parts)?x.parts:[];
+  parts=parts.slice(0,60).map(n=>Math.max(0,+n||0));
+  const w=x.watched&&typeof x.watched=='object'&&!Array.isArray(x.watched)?x.watched:null;
+  let cur=Math.max(0,+x.cur||0),watched=null;
+  if(w){watched={};parts.forEach((n,i)=>{watched[i]=(Array.isArray(w[i])?w[i]:[]).map(Number).filter(e=>e>=1&&e<=n)});cur=Object.values(watched).reduce((n,a)=>n+a.length,0)}
+  const o={id:String(x.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6)),title:String(x.name||x.title).trim().slice(0,200),cur,total:parts.length?parts.reduce((a,b)=>a+b,0):Math.max(0,+x.total||0),status:SI[String(x.status).toLowerCase()]||'planned',score:Math.min(10,Math.max(0,+x.score||0))||'',parts};
+  if(watched)o.watched=watched;
+  if(x.unit=='band'){o.unit='band';if(!parts.length||x.seasonCount==1){o.parts=[];o.total=parts[0]||o.total;o.meta=[];delete o.watched}}
+  if(x.continuous)o.cont=true;
+  {const am=Array.isArray(x.arcs)?x.arcs:[],re=/^data:image\/[a-z+.-]+;base64,[A-Za-z0-9+\/=]+$/;o.meta=parts.map((_,i)=>{const a=am[i]||{};return{name:typeof a.name=='string'?a.name.slice(0,60):'',cover:(typeof a.cover=='string'&&re.test(a.cover))?a.cover:'',filler:!!a.filler}})}
+  if(typeof x.cover=='string'&&/^data:image\/[a-z+.-]+;base64,[A-Za-z0-9+\/=]+$/.test(x.cover))o.cover=x.cover;
+  return o
+ })
+}
+function doImp(mode){
+ let d;try{d=JSON.parse($('f_j').value)}catch(e){$('ie').textContent='Das ist kein gültiges Exportformat.';return}
+ if(!d||typeof d!='object'||(!Array.isArray(d.animes||d.anime)&&!Array.isArray(d.mangas||d.manga))){$('ie').textContent='Keine Anime- oder Manga-Daten gefunden.';return}
+ const a=clean(d.animes||d.anime),m=clean(d.mangas||d.manga);
+ if(mode=='replace'){S.anime=a;S.manga=m;const pn=d.profileName||d.name;if(typeof pn=='string'&&pn.trim())S.name=pn.trim().slice(0,40)}
+ else{for(const [k,l] of [['anime',a],['manga',m]]){for(const x of l){const ex=S[k].find(y=>y.id==x.id||y.title.toLowerCase()==x.title.toLowerCase());if(!ex)S[k].push(x)}}}
+ save();closeS();render()
+}
+function reset(){
+ const b=$('rs');if(!b.dataset.c){b.dataset.c=1;b.textContent='Wirklich alles löschen?';return}
+ S.anime=[];S.manga=[];save();render()
+}
+/* Sheet folgt dem Finger; der Schwung entscheidet über das Schließen */
+(()=>{const h=$('sh');let y0=null,y=0,v=0,t=0;
+h.addEventListener('pointerdown',e=>{if(e.target.tagName!='H2')return;const b=new DOMMatrix(getComputedStyle(h).transform).m42;y0=e.clientY-b;y=b;v=0;t=e.timeStamp;h.setPointerCapture(e.pointerId);h.style.transition='none';h.style.transform=`translateY(${b}px)`});
+h.addEventListener('pointermove',e=>{if(y0===null)return;let n=e.clientY-y0;if(n<0)n*=.15;v=(n-y)/Math.max(1,e.timeStamp-t);y=n;t=e.timeStamp;h.style.transform=`translateY(${n}px)`});
+const end=e=>{if(y0===null)return;y0=null;if(e.timeStamp-t>80)v=0;h.style.transition=h.style.transform='';if(y+v*200>h.offsetHeight*.4)closeS()};
+h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end)})();
+document.addEventListener('touchstart',()=>{},{passive:true});
+loadPre();
+render();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(console.error);
+  });
+}
+</script>
+</body>
+</html>
