@@ -130,12 +130,6 @@ button:active,.chip:active,label.btn:active{transform:scale(.95);filter:brightne
 .cvs .rm svg{fill:none;stroke:#fff}
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.dock,.sh,.lt .ib,#q{background:#1c1c1e;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid rgba(255,255,255,.4)}.lt .ib.ac{background:var(--ac)}}
 </style>
-<meta name="theme-color" content="#000000">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Tracker">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 <main id="app"></main>
@@ -1209,13 +1203,22 @@ function arcOf(x){if(!x.parts||!x.parts.length)return -1;let r=x.cur+1;for(let i
 function rz(f,m,cb){if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,m/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.75))};im.src=r.result};r.readAsDataURL(f)}
 function togK(b){CT=!CT;b.classList.toggle('on')}
 function togF(i,b){M[i].filler=!M[i].filler;b.classList.toggle('on')}
-function pos(x,K){if(done(x)||x.status=='planned')return '';if(x.unit=='band')return 'Band '+(x.cur+1);if(!x.parts||!x.parts.length)return K.one+' '+(x.cur+1);let r=x.cur+1;for(let i=0;i<x.parts.length;i++){if(r<=x.parts[i])return ((x.meta&&x.meta[i]&&x.meta[i].name)||K.part+' '+(i+1))+', '+K.one+' '+(x.cont?x.cur+1:r);r-=x.parts[i]}return ''}
+function pos(x,K){if(done(x)||x.status=='planned')return '';if(x.unit=='band')return L('Band ','Volume ')+(x.cur+1);if(!x.parts||!x.parts.length)return K.one+' '+(x.cur+1);let r=x.cur+1;for(let i=0;i<x.parts.length;i++){if(r<=x.parts[i])return ((x.meta&&x.meta[i]&&x.meta[i].name)||K.part+' '+(i+1))+', '+K.one+' '+(x.cont?x.cur+1:r);r-=x.parts[i]}return ''}
 function renderParts(){const K=KIND[SK];while(M.length<P.length)M.push({name:'',cover:'',filler:false});M.length=P.length;$('pg').innerHTML=P.map((v,i)=>{const m=M[i];return `<div class="pt"><div class="pc"><input placeholder="${K.part} ${i+1}" value="${esc(m.name)}" oninput="M[${i}].name=this.value"><div class="row"><input type="number" min="0" value="${v}" oninput="P[${i}]=Math.max(0,+this.value||0);sumP()">${SK=='anime'?`<button type="button" class="chip fl ${m.filler?'on':''}" onclick="togF(${i},this)">Filler</button>`:''}</div></div></div>`}).join('');sumP()}
 function sumP(){const n=$('f_n');if(P.length){n.value=P.reduce((a,b)=>a+b,0);n.disabled=true}else n.disabled=false}
 function setP(v){v=Math.min(60,Math.max(0,+v||0));while(P.length>v)P.pop();while(P.length<v)P.push(P.length?P[P.length-1]:0);renderParts()}
 function fillP(v){v=Math.max(0,+v||0);P=P.map(()=>v);renderParts()}
 let S={name:'Gast',anime:[],manga:[],tab:'anime',filter:{anime:'all',manga:'all'},q:{anime:'',manga:''}};
 try{const r=localStorage.getItem('trk1');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const L=(d,e)=>S.lang=='en'?e:d;
+function applyLang(){
+ document.documentElement.lang=L('de','en');
+ const n={watching:L('Aktiv','Active'),planned:L('Geplant','Planned'),paused:L('Pausiert','Paused'),done:L('Fertig','Completed'),dropped:L('Abgebrochen','Dropped')};
+ for(const k in n)ST[k][0]=n[k];
+ Object.assign(KIND.anime,{unit:L('Folgen','Episodes'),one:L('Folge','Episode'),part:L('Staffel','Season'),parts:L('Staffeln / Arcs','Seasons / Arcs')});
+ Object.assign(KIND.manga,{unit:L('Kapitel','Chapters'),one:L('Kapitel','Chapter'),part:L('Band','Volume'),parts:L('Bände / Arcs','Volumes / Arcs')});
+}
+function setLang(l){S.lang=l;save();applyLang();$('dk').innerHTML='';render()}
 const save=()=>{try{localStorage.setItem('trk1',JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=id=>document.getElementById(id);
@@ -1239,7 +1242,7 @@ function lg(){
 addEventListener('resize',lg);
 function dock(){
  requestAnimationFrame(lg);
- const T={anime:'Anime',manga:'Manga',user:'Profil'},d=$('dk');
+ const T={anime:'Anime',manga:'Manga',user:L('Profil','Profile')},d=$('dk');
  if(!d.children.length)d.innerHTML='<i class="ind"></i>'+Object.keys(T).map(k=>`<button class="dk" data-k="${k}" onclick="go('${k}')">${I[k]}<span>${T[k]}</span></button>`).join('');
  d.querySelectorAll('.dk').forEach((e,i)=>{const on=e.dataset.k==S.tab;e.classList.toggle('on',on);if(on)d.firstChild.style.transform=`translateX(${i*82}px)`})
 }
@@ -1249,9 +1252,9 @@ function render(){
  dock();
  if(S.tab=='user')return profile();
  const k=S.tab,K=KIND[k],f=S.filter[k],q=S.q[k].toLowerCase();
- $('app').innerHTML=`<div class="lt"><h1>${K.name}</h1><button class="ib ac" onclick="sheet('${k}')" aria-label="Hinzufügen">${I.plus}</button></div><div class="sub">${S[k].length} Einträge</div>
- <div class="row"><input id="q" placeholder="Suchen" value="${esc(S.q[k])}" oninput="S.q['${k}']=this.value;list()"></div>
- <div class="chips">${[['all','Alle'],...Object.entries(ST).map(([a,b])=>[a,b[0]])].map(([a,b])=>`<div class="chip ${f==a?'on':''}" onclick="S.filter['${k}']='${a}';save();render()">${b}</div>`).join('')}</div>
+ $('app').innerHTML=`<div class="lt"><h1>${K.name}</h1><button class="ib ac" onclick="sheet('${k}')" aria-label="${L('Hinzufügen','Add')}">${I.plus}</button></div><div class="sub">${S[k].length} ${L('Einträge','entries')}</div>
+ <div class="row"><input id="q" placeholder="${L('Suchen','Search')}" value="${esc(S.q[k])}" oninput="S.q['${k}']=this.value;list()"></div>
+ <div class="chips">${[['all',L('Alle','All')],...Object.entries(ST).map(([a,b])=>[a,b[0]])].map(([a,b])=>`<div class="chip ${f==a?'on':''}" onclick="S.filter['${k}']='${a}';save();render()">${b}</div>`).join('')}</div>
  <div id="list"></div>`;
  list()
 }
@@ -1264,7 +1267,7 @@ function list(){
   return `<div class="card g it">${cv?`<img class="cv" src="${cv}" alt="">`:`<div class="cv ph">${K.ico}</div>`}<div class="ct"><div class="hd"><div class="t">${esc(x.title)}</div>${x.score?`<span class="sc">${I.star}${x.score}</span>`:''}<button class="ib sm" onclick="sheet('${k}','${x.id}')">${I.edit}</button></div>
   <div class="meta"><span><i class="dot" style="background:${s[1]}"></i>${s[0]}</span>${ps?`<span>${ps}</span>`:''}${k=='anime'&&mt&&mt.filler&&!done(x)&&x.status!='planned'?`<span class="tg">Filler</span>`:''}</div>
   <div class="ft"><div class="bar"><i style="width:${p}%"></i></div><button class="ib sm" onclick="step('${x.id}',-1)">${I.minus}</button><button class="ib sm" onclick="step('${x.id}',1)">${I.plus}</button></div></div></div>`}).join('')
- :`<div class="empty g card">${K.ico}<div>Noch nichts hier</div></div>`
+ :`<div class="empty g card">${K.ico}<div>${L('Noch nichts hier','Nothing here yet')}</div></div>`
 }
 function step(id,d){
  const x=S[S.tab].find(a=>a.id==id);if(!x)return;
@@ -1277,15 +1280,15 @@ function step(id,d){
 }
 function sheet(k,id){
  const K=KIND[k],x=id?S[k].find(a=>a.id==id):{title:'',cur:0,total:'',status:'planned',score:''};SK=k;U=x.unit||'';CT=!!x.cont;P=(x.parts||[]).slice();CV=x.cover||'';M=(x.meta||[]).map(m=>Object.assign({},m));
- $('sh').innerHTML=`<h2>${id?'Bearbeiten':K.name+' hinzufügen'}</h2>
- <div><div class="lb">Titel</div><input id="f_t" value="${esc(x.title)}" ${!id?'oninput="sug(this.value)" autocomplete="off"':''}><div id="sg" class="chips" style="flex-wrap:wrap;overflow:visible;margin:8px 0 0"></div></div>
- <div class="g2"><div><div class="lb" id="lc">${K.unit} gesehen</div><input id="f_c" type="number" min="0" value="${x.cur}"></div>
- <div><div class="lb" id="ln">${K.unit} gesamt</div><input id="f_n" type="number" min="0" value="${x.total}" ${P.length?'disabled':''}></div></div>
- <details class="dt" ${P.length?'open':''}><summary>Aufbau: ${K.parts} und ${K.unit}</summary><div class="g2" style="margin-top:10px"><div><div class="lb">Anzahl ${K.parts}</div><input id="f_p" type="number" min="0" max="60" value="${P.length||''}" oninput="setP(this.value)"></div><div><div class="lb">${K.unit} pro ${K.part}</div><input id="f_all" type="number" min="0" placeholder="für alle" oninput="fillP(this.value)"></div></div>${k=='manga'?`<button type="button" class="chip fl ${CT?'on':''}" style="margin-top:10px" onclick="togK(this)">Kapitel fortlaufend zählen</button>`:''}<div class="pg" id="pg"></div></details>
+ $('sh').innerHTML=`<h2>${id?L('Bearbeiten','Edit'):L(K.name+' hinzufügen','Add '+K.name.toLowerCase())}</h2>
+ <div><div class="lb">${L('Titel','Title')}</div><input id="f_t" value="${esc(x.title)}" ${!id?'oninput="sug(this.value)" autocomplete="off"':''}><div id="sg" class="chips" style="flex-wrap:wrap;overflow:visible;margin:8px 0 0"></div></div>
+ <div class="g2"><div><div class="lb" id="lc">${K.unit} ${L('gesehen','watched')}</div><input id="f_c" type="number" min="0" value="${x.cur}"></div>
+ <div><div class="lb" id="ln">${L(K.unit+' gesamt','Total '+K.unit.toLowerCase())}</div><input id="f_n" type="number" min="0" value="${x.total}" ${P.length?'disabled':''}></div></div>
+ <details class="dt" ${P.length?'open':''}><summary>${L('Aufbau:','Structure:')} ${K.parts} ${L('und','and')} ${K.unit}</summary><div class="g2" style="margin-top:10px"><div><div class="lb">${L('Anzahl','Number of')} ${K.parts}</div><input id="f_p" type="number" min="0" max="60" value="${P.length||''}" oninput="setP(this.value)"></div><div><div class="lb">${K.unit} ${L('pro','per')} ${K.part}</div><input id="f_all" type="number" min="0" placeholder="${L('für alle','for all')}" oninput="fillP(this.value)"></div></div>${k=='manga'?`<button type="button" class="chip fl ${CT?'on':''}" style="margin-top:10px" onclick="togK(this)">${L('Kapitel fortlaufend zählen','Number chapters continuously')}</button>`:''}<div class="pg" id="pg"></div></details>
  <div class="g2"><div><div class="lb">Status</div><select id="f_s">${Object.entries(ST).map(([a,b])=>`<option value="${a}" ${x.status==a?'selected':''}>${b[0]}</option>`).join('')}</select></div>
- <div><div class="lb">Bewertung (1 bis 10)</div><input id="f_r" type="number" min="1" max="10" value="${x.score}"></div></div>
- <div class="row" style="gap:12px"><div id="cvp"></div><div style="flex:1;display:grid;gap:8px"><label class="btn" style="text-align:center;cursor:pointer"><span id="cvl">Cover hinzufügen</span><input type="file" accept="image/*" hidden onchange="pickC(this)"></label><button class="btn" id="cvr" onclick="CV='';showC()">Cover entfernen</button></div></div>
- <div class="g2">${id?`<button class="btn d" onclick="del('${k}','${id}')">Löschen</button>`:`<button class="btn" onclick="closeS()">Abbrechen</button>`}<button class="btn p" onclick="commit('${k}','${id||''}')">Speichern</button></div>`;renderParts();showC();unitUI();
+ <div><div class="lb">${L('Bewertung (1 bis 10)','Rating (1 to 10)')}</div><input id="f_r" type="number" min="1" max="10" value="${x.score}"></div></div>
+ <div class="row" style="gap:12px"><div id="cvp"></div><div style="flex:1;display:grid;gap:8px"><label class="btn" style="text-align:center;cursor:pointer"><span id="cvl">Cover hinzufügen</span><input type="file" accept="image/*" hidden onchange="pickC(this)"></label><button class="btn" id="cvr" onclick="CV='';showC()">${L('Cover entfernen','Remove cover')}</button></div></div>
+ <div class="g2">${id?`<button class="btn d" onclick="del('${k}','${id}')">${L('Löschen','Delete')}</button>`:`<button class="btn" onclick="closeS()">${L('Abbrechen','Cancel')}</button>`}<button class="btn p" onclick="commit('${k}','${id||''}')">${L('Speichern','Save')}</button></div>`;renderParts();showC();unitUI();
  $('ov').classList.add('on')
 }
 let PRE=[],EMB=[];
@@ -1307,18 +1310,18 @@ function loadPre(){
  setPre(d||EMB);
 }
 function impP(){
- $('sh').innerHTML=`<h2>Presets laden</h2><div class="sub" style="margin:0">presets.json oder .txt auswählen. Aktuell: ${PRE.length-MP.length} Anime-Presets.</div><input type="file" accept=".json,.txt,application/json,text/plain" onchange="readP(this)"><div id="pe" class="sub" style="margin:0;color:var(--er)"></div><button class="btn" onclick="closeS()">Schließen</button>`;
+ $('sh').innerHTML=`<h2>${L('Presets laden','Load presets')}</h2><div class="sub" style="margin:0">${L('presets.json oder .txt auswählen. Aktuell:','Choose presets.json or .txt. Current:')} ${PRE.length-MP.length} ${L('Anime-Presets.','anime presets.')}</div><input type="file" accept=".json,.txt,application/json,text/plain" onchange="readP(this)"><div id="pe" class="sub" style="margin:0;color:var(--er)"></div><button class="btn" onclick="closeS()">${L('Schließen','Close')}</button>`;
  $('ov').classList.add('on')
 }
 function readP(i){
  const f=i.files[0];if(!f)return;const r=new FileReader();
- r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;const p=d.filter(x=>x&&typeof x.title=='string'&&x.title.trim()).map(conv).filter(x=>x.e.length);if(!p.length)throw 0;try{localStorage.setItem('trk_pre',JSON.stringify(d))}catch(e){}PRE=p.concat(MP);closeS();render()}catch(e){$('pe').textContent='Datei ungültig. Erwartet wird eine Liste mit title und arcs oder episodesPerSeason.'}};
+ r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;const p=d.filter(x=>x&&typeof x.title=='string'&&x.title.trim()).map(conv).filter(x=>x.e.length);if(!p.length)throw 0;try{localStorage.setItem('trk_pre',JSON.stringify(d))}catch(e){}PRE=p.concat(MP);closeS();render()}catch(e){$('pe').textContent=L('Datei ungültig. Erwartet wird eine Liste mit title und arcs oder episodesPerSeason.','Invalid file. Expected a list with title and arcs or episodesPerSeason.')}};
  r.readAsText(f)
 }
 function resP(){try{localStorage.removeItem('trk_pre')}catch(e){}setPre(EMB);render()}
 let CV='';
 const nz=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'');
-function unitUI(){const b=U=='band',K=KIND[SK];$('lc').textContent=b?'Bände gelesen':K.unit+' gesehen';$('ln').textContent=b?'Bände gesamt':K.unit+' gesamt';document.querySelector('.dt').style.display=b?'none':''}
+function unitUI(){const b=U=='band',K=KIND[SK];$('lc').textContent=b?L('Bände gelesen','Volumes read'):K.unit+' '+(SK=='manga'?L('gelesen','read'):L('gesehen','watched'));$('ln').textContent=b?L('Bände gesamt','Total volumes'):L(K.unit+' gesamt','Total '+K.unit.toLowerCase());document.querySelector('.dt').style.display=b?'none':''}
 function sug(v){
  const q=nz(v),g=$('sg');if(q.length<2){g.innerHTML='';return}
  const ex=PRE.findIndex(p=>(p.k||'anime')==SK&&(nz(p.n)==q||(p.al&&nz(p.al)==q)));
@@ -1334,7 +1337,7 @@ function applyP(i,keep){
 }
 function showC(){
  $('cvp').innerHTML=CV?`<img class="cv" src="${CV}" alt="">`:`<div class="cv ph">${KIND[SK].ico}</div>`;
- $('cvl').textContent=CV?'Cover ändern':'Cover hinzufügen';$('cvr').style.display=CV?'':'none'
+ $('cvl').textContent=CV?L('Cover ändern','Change cover'):L('Cover hinzufügen','Add cover');$('cvr').style.display=CV?'':'none'
 }
 function pickC(i){
  const f=i.files[0];if(!f)return;const r=new FileReader();
@@ -1349,7 +1352,7 @@ function commit(k,id){
  save();closeS();render()
 }
 function del(k,id){
- if(!$('sh').dataset.c){$('sh').dataset.c=1;const b=$('sh').querySelector('.btn.d');b.textContent='Wirklich löschen?';return}
+ if(!$('sh').dataset.c){$('sh').dataset.c=1;const b=$('sh').querySelector('.btn.d');b.textContent=L('Wirklich löschen?','Really delete?');return}
  S[k]=S[k].filter(a=>a.id!=id);delete $('sh').dataset.c;save();closeS();render()
 }
 $('ov').addEventListener('click',e=>{if(e.target.id=='ov')closeS()});
@@ -1359,12 +1362,13 @@ function profile(){
  const eps=a.reduce((n,x)=>n+x.cur,0),chs=m.filter(x=>x.unit!='band').reduce((n,x)=>n+x.cur,0),vols=m.filter(x=>x.unit=='band').reduce((n,x)=>n+x.cur,0);
  const all=[...a,...m].filter(x=>x.score),avg=all.length?(all.reduce((n,x)=>n+x.score,0)/all.length).toFixed(1):'–';
  const st=(b,l)=>`<div class="stat g"><b>${b}</b><span>${l}</span></div>`;
- $('app').innerHTML=`<h1>Profil</h1>
- <div class="card g" style="padding:22px"><div class="av">${esc((S.name[0]||'G').toUpperCase())}</div>
- <div class="lb">Name</div><input value="${esc(S.name)}" oninput="S.name=this.value;save();document.querySelector('.av').textContent=(this.value[0]||'G').toUpperCase()"></div>
- <div class="g2" style="margin-bottom:10px">${st(eps,'Folgen gesehen')}${st(chs,'Kapitel gelesen')}${vols?st(vols,'Bände gelesen'):''}${st(c(a,'done')+c(m,'done'),'Abgeschlossen')}${st(avg,'Ø Bewertung')}</div>
- <div class="g2"><button class="btn" onclick="exp()">Exportieren</button><button class="btn" onclick="imp()">Importieren</button></div><div class="g2" style="margin-top:10px"><button class="btn" onclick="impP()">Presets laden</button><button class="btn" onclick="resP()">Presets zurücksetzen</button></div><button class="btn d" id="rs" style="width:100%;margin-top:10px" onclick="reset()">Alles löschen</button>
- <p class="sub" style="margin-top:14px">Alle Daten liegen nur lokal in diesem Browser.</p>`
+ $('app').innerHTML=`<h1>${L('Profil','Profile')}</h1>
+ <div class="card g" style="padding:22px"><div class="av">${esc(((S.name=='Gast'?L('Gast','Guest'):S.name)[0]||'G').toUpperCase())}</div>
+ <div class="lb">Name</div><input value="${esc(S.name=='Gast'?L('Gast','Guest'):S.name)}" oninput="S.name=this.value;save();document.querySelector('.av').textContent=(this.value[0]||'G').toUpperCase()"></div>
+ <div class="card g"><div class="lb">${L('Sprache','Language')}</div><div class="row">${[['de','Deutsch'],['en','English']].map(([a,b])=>`<button class="chip ${L('de','en')==a?'on':''}" style="flex:1" aria-pressed="${L('de','en')==a}" onclick="setLang('${a}')">${b}</button>`).join('')}</div></div>
+ <div class="g2" style="margin-bottom:10px">${st(eps,L('Folgen gesehen','Episodes watched'))}${st(chs,L('Kapitel gelesen','Chapters read'))}${vols?st(vols,L('Bände gelesen','Volumes read')):''}${st(c(a,'done')+c(m,'done'),L('Abgeschlossen','Completed'))}${st(avg,L('Ø Bewertung','Avg. rating'))}</div>
+ <div class="g2"><button class="btn" onclick="exp()">${L('Exportieren','Export')}</button><button class="btn" onclick="imp()">${L('Importieren','Import')}</button></div><div class="g2" style="margin-top:10px"><button class="btn" onclick="impP()">${L('Presets laden','Load presets')}</button><button class="btn" onclick="resP()">${L('Presets zurücksetzen','Reset presets')}</button></div><button class="btn d" id="rs" style="width:100%;margin-top:10px" onclick="reset()">${L('Alles löschen','Delete all')}</button>
+ <p class="sub" style="margin-top:14px">${L('Alle Daten liegen nur lokal in diesem Browser.','All data is stored only in this browser.')}</p>`
 }
 const SO={done:'completed',watching:'watching',planned:'planned',paused:'paused',dropped:'dropped'};
 const SI={completed:'done',complete:'done',done:'done',finished:'done',watching:'watching',reading:'watching',planned:'planned',plan_to_watch:'planned',plan_to_read:'planned',paused:'paused',on_hold:'paused',dropped:'dropped'};
@@ -1378,15 +1382,15 @@ function out(x){
 async function cp(){
  const t=$('ex'),b=$('cpb');let ok=false;
  try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){try{t.focus();t.select();t.setSelectionRange(0,t.value.length);ok=document.execCommand('copy')}catch(e2){}}
- b.textContent=ok?'Kopiert':'Nicht möglich';setTimeout(()=>{b.textContent='Alles kopieren'},2000)
+ b.textContent=ok?L('Kopiert','Copied'):L('Nicht möglich','Not possible');setTimeout(()=>{b.textContent=L('Alles kopieren','Copy all')},2000)
 }
 function exp(){
  const t=JSON.stringify({profileName:S.name,animes:S.anime.map(out),mangas:S.manga.map(out)},null,1);
- $('sh').innerHTML=`<h2>Export</h2><div class="sub" style="margin:0">Text kopieren und sichern.</div><textarea id="ex" readonly style="height:200px;background:var(--glass);border:1px solid var(--line);color:var(--tx);border-radius:14px;padding:12px;font:12px monospace">${esc(t)}</textarea><div class="g2"><button class="btn p" id="cpb" onclick="cp()">Alles kopieren</button><button class="btn" onclick="closeS()">Schließen</button></div>`;
+ $('sh').innerHTML=`<h2>Export</h2><div class="sub" style="margin:0">${L('Text kopieren und sichern.','Copy the text and keep it safe.')}</div><textarea id="ex" readonly style="height:200px;background:var(--glass);border:1px solid var(--line);color:var(--tx);border-radius:14px;padding:12px;font:12px monospace">${esc(t)}</textarea><div class="g2"><button class="btn p" id="cpb" onclick="cp()">${L('Alles kopieren','Copy all')}</button><button class="btn" onclick="closeS()">${L('Schließen','Close')}</button></div>`;
  $('ov').classList.add('on')
 }
 function imp(){
- $('sh').innerHTML=`<h2>Import</h2><div class="sub" style="margin:0">Exportierten Text einfügen oder Datei wählen.</div><textarea id="f_j" style="height:160px;background:var(--glass);border:1px solid var(--line);color:var(--tx);border-radius:14px;padding:12px;font:12px monospace"></textarea><input type="file" id="f_f" accept=".json,.txt,application/json,text/plain" onchange="readF(this)"><div id="ie" class="sub" style="margin:0;color:var(--er)"></div><div class="g2"><button class="btn" onclick="doImp('merge')">Zusammenführen</button><button class="btn p" onclick="doImp('replace')">Ersetzen</button></div><button class="btn" onclick="closeS()">Abbrechen</button>`;
+ $('sh').innerHTML=`<h2>Import</h2><div class="sub" style="margin:0">${L('Exportierten Text einfügen oder Datei wählen.','Paste exported text or choose a file.')}</div><textarea id="f_j" style="height:160px;background:var(--glass);border:1px solid var(--line);color:var(--tx);border-radius:14px;padding:12px;font:12px monospace"></textarea><input type="file" id="f_f" accept=".json,.txt,application/json,text/plain" onchange="readF(this)"><div id="ie" class="sub" style="margin:0;color:var(--er)"></div><div class="g2"><button class="btn" onclick="doImp('merge')">${L('Zusammenführen','Merge')}</button><button class="btn p" onclick="doImp('replace')">${L('Ersetzen','Replace')}</button></div><button class="btn" onclick="closeS()">${L('Abbrechen','Cancel')}</button>`;
  $('ov').classList.add('on')
 }
 function readF(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('f_j').value=r.result};r.readAsText(f)}
@@ -1407,15 +1411,15 @@ function clean(l){
  })
 }
 function doImp(mode){
- let d;try{d=JSON.parse($('f_j').value)}catch(e){$('ie').textContent='Das ist kein gültiges Exportformat.';return}
- if(!d||typeof d!='object'||(!Array.isArray(d.animes||d.anime)&&!Array.isArray(d.mangas||d.manga))){$('ie').textContent='Keine Anime- oder Manga-Daten gefunden.';return}
+ let d;try{d=JSON.parse($('f_j').value)}catch(e){$('ie').textContent=L('Das ist kein gültiges Exportformat.','This is not a valid export format.');return}
+ if(!d||typeof d!='object'||(!Array.isArray(d.animes||d.anime)&&!Array.isArray(d.mangas||d.manga))){$('ie').textContent=L('Keine Anime- oder Manga-Daten gefunden.','No anime or manga data found.');return}
  const a=clean(d.animes||d.anime),m=clean(d.mangas||d.manga);
  if(mode=='replace'){S.anime=a;S.manga=m;const pn=d.profileName||d.name;if(typeof pn=='string'&&pn.trim())S.name=pn.trim().slice(0,40)}
  else{for(const [k,l] of [['anime',a],['manga',m]]){for(const x of l){const ex=S[k].find(y=>y.id==x.id||y.title.toLowerCase()==x.title.toLowerCase());if(!ex)S[k].push(x)}}}
  save();closeS();render()
 }
 function reset(){
- const b=$('rs');if(!b.dataset.c){b.dataset.c=1;b.textContent='Wirklich alles löschen?';return}
+ const b=$('rs');if(!b.dataset.c){b.dataset.c=1;b.textContent=L('Wirklich alles löschen?','Really delete everything?');return}
  S.anime=[];S.manga=[];save();render()
 }
 /* Sheet folgt dem Finger; der Schwung entscheidet über das Schließen */
@@ -1425,15 +1429,9 @@ h.addEventListener('pointermove',e=>{if(y0===null)return;let n=e.clientY-y0;if(n
 const end=e=>{if(y0===null)return;y0=null;if(e.timeStamp-t>80)v=0;h.style.transition=h.style.transform='';if(y+v*200>h.offsetHeight*.4)closeS()};
 h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end)})();
 document.addEventListener('touchstart',()=>{},{passive:true});
+applyLang();
 loadPre();
 render();
-</script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(console.error);
-  });
-}
 </script>
 </body>
 </html>
