@@ -129,10 +129,123 @@ button:active,.chip:active,label.btn:active{transform:scale(.95);filter:brightne
 .ib svg,.dk svg,.cv.ph svg,.cvs svg,.empty svg{fill:currentColor;stroke:none}
 .cvs .rm svg{fill:none;stroke:#fff}
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.dock,.sh,.lt .ib,#q{background:#1c1c1e;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid rgba(255,255,255,.4)}.lt .ib.ac{background:var(--ac)}}
+.tw{height:124px;padding:12px;display:grid;align-content:space-between;gap:4px}.tw .row{justify-content:space-between;min-width:0}
+.tw select{padding:3px 10px;height:28px;border-radius:99px}.tw .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tw b{font-size:22px;line-height:28px}
+.tw .chip{padding:5px 10px;flex:1;text-align:center}.tw p{margin:0;font-size:13px;line-height:1.35}
+.two{display:block;width:100%;height:52px;margin-bottom:10px;border:0;color:var(--tx);font:600 16px system-ui;cursor:pointer}
+.tw.grow{animation:grow .4s var(--sp);overflow:hidden}@keyframes grow{from{height:52px}to{height:124px}}
+.tw .x{flex:none;margin-left:auto;width:28px;height:28px;border:0;border-radius:50%;background:var(--fill);color:var(--mu);font:18px/1 system-ui;padding:0;cursor:pointer}
+.tw .row select{min-width:0}
+@media (prefers-reduced-motion:reduce){.tw.grow{animation:none}}
+.tw input.wi{width:104px;flex:none;height:36px;padding:4px 10px;border-radius:12px}.wr{flex:1;min-width:0;font-size:12px;line-height:1.25;color:var(--mu)}.wr b{display:block;font-size:17px;color:var(--tx)}
+.tn{font-size:12px;color:var(--mu);text-align:center;margin:-2px 8px 14px}
+/* Abstände Folgen-Rechner: 10 + 28 + 6 + 30 + 6 + 34 + 10 = 124 */
+.tw{padding:10px 14px;gap:6px;align-content:center;grid-template-columns:minmax(0,1fr)}
+.tw .row{gap:10px}
+.tw .t{font-size:15px;padding-left:2px}
+.tw .row:has(.chip){gap:2px;padding:2px;border-radius:99px;background:var(--fill)}
+.tw .row .chip{height:26px;padding:0 8px;line-height:26px;background:none}
+.tw .row .chip.on{background:var(--tx)}
+.tw input.wi{width:96px;height:34px;padding:0 12px}
+.tn{margin:0 8px 16px}.tw+.tn{margin-top:-2px}
+/* Höhe 1,6x: 198px */
+.tw{height:198px;padding:16px;align-content:space-between;gap:8px}
+.tw .t{font-size:17px}.tw select{height:36px}.tw .x{width:34px;height:34px}
+.tw .row:has(.chip){padding:3px}.tw .row .chip{height:36px;line-height:36px;font-size:14px}
+.tw input.wi{width:108px;height:52px;font-size:18px;border-radius:14px}
+.wr{font-size:13px;line-height:1.35}.wr b{font-size:22px}
+.tw p{font-size:15px}
+@keyframes grow{from{height:52px}to{height:198px}}
+.tw .x{width:36px;height:36px;display:grid;place-items:center;padding:0;line-height:0}
+.tw .x svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+/* Akzente und Animationen */
+h1{background:linear-gradient(100deg,#fff 30%,#c4b5fd 70%,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.g.card,.two{background:linear-gradient(160deg,#1c1b23,#121215 60%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.two{box-shadow:inset 0 0 0 1px rgba(167,139,250,.45),0 6px 22px rgba(167,139,250,.18)}
+.bar i{box-shadow:0 0 10px rgba(103,232,249,.7)}
+.lt .ib.ac svg{transition:transform .35s var(--sp)}.lt .ib.ac:active svg{transform:rotate(90deg)}
+.in>*,.in .it,.in .stat{animation:up .45s var(--sp) backwards}
+.in .it:nth-child(2),.in .stat:nth-child(2){animation-delay:.05s}.in .it:nth-child(3),.in .stat:nth-child(3){animation-delay:.1s}
+.in .it:nth-child(4),.in .stat:nth-child(4){animation-delay:.15s}.in .it:nth-child(n+5){animation-delay:.2s}
+.in #list{animation:none}
+.dk.on svg{animation:pop .35s var(--sp)}.wr b,.tw>b{display:block;animation:pop .25s var(--sp)}
+@keyframes up{from{opacity:0;transform:translateY(16px) scale(.98)}}
+@keyframes pop{from{opacity:.3;transform:scale(.8)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{overflow-x:clip}
+/* Breitbild: Navigation oben neben dem Plus, Karten im Raster */
+@media (min-width:800px){
+main{max-width:1200px;padding-bottom:40px}
+.fade{display:none}
+.lt{height:48px;margin:8px 0 20px}.lt h1{margin:0 4px}
+#app>h1{height:48px;line-height:48px;margin:8px 4px 20px}
+.dock{position:absolute;top:calc(28px + env(safe-area-inset-top,0px));bottom:auto;left:auto;right:calc(max(0px,(100% - 1200px)/2) + 76px);transform:none;padding:3px;height:48px}
+.dk,.dk.on{width:100px;height:42px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px}
+.dk svg{width:18px;height:18px}
+.ind{height:42px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+#list .card{margin:0;min-width:0}#list .empty{grid-column:1/-1}
+.sub{margin-top:-10px}#q{max-width:420px}
+#tw{max-width:none}
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+}
+/* Breitbild: Folgen-Rechner in der Filterzeile, klappt darüber auf */
+@media (min-width:800px){
+.tr{display:flex;align-items:center;gap:12px;margin:12px 0;position:relative;z-index:3}
+.tr .chips{flex:1;min-width:0;margin:0}
+#tw{flex:none;width:180px}
+#tw:empty{display:none}
+#tw:has(.tw){width:360px}
+#tw .two{height:34px;margin:0;border-radius:99px;font-size:13px}
+#tw .tw{margin:0}#tw .tn{margin:8px 8px 0}
+.tr{align-items:flex-start}
+}
+/* Plus bleibt wie die Navigation fest stehen */
+.lt{min-height:61px}
+#fab{position:fixed;top:calc(26px + env(safe-area-inset-top,0px));right:calc(max(0px,(100% - 640px)/2) + 16px);min-height:0;z-index:5}
+@media (min-width:800px){
+.lt{min-height:48px}
+#fab{top:calc(28px + env(safe-area-inset-top,0px));right:calc(max(0px,(100% - 1200px)/2) + 16px);height:48px;min-height:0;margin:0}
+.dock{position:fixed}
+}
+@media (min-width:800px){
+.tr:has(.tw) .chips{display:none}
+#tw:has(.tw){width:100%}
+#tw:has(.tw){height:auto}
+#tw .tw{display:flex;flex-wrap:wrap;align-items:center;height:auto;min-height:68px;padding:10px 14px;gap:14px}
+#tw .tw>.row:first-child{display:contents}
+#tw .tw select,#tw .tw .t{width:220px;flex:none}
+#tw .tw>.row:nth-child(2){flex:none;width:280px}
+#tw .tw>.row:nth-child(3){flex:1;min-width:250px}
+#tw .tw input.wi{height:44px}
+#tw .tw>p{flex:1;margin:0;min-width:220px}#tw .tw>.chip{flex:none;padding:0 16px;height:36px}
+#tw .tw .x{order:9;margin-left:auto}
+#tw .tn{margin:6px 8px 0;text-align:right}
+#tw .tw.grow{animation:morph .5s var(--sp)}
+}
+@keyframes morph{from{clip-path:inset(0 0 0 calc(100% - 180px) round 99px);opacity:.5}to{clip-path:inset(0 0 0 0 round 24px)}}
+/* Einklappen */
+.tw.shrink{animation:shrink .32s var(--sp) forwards;overflow:hidden;pointer-events:none}
+.tw.shrink+.tn{opacity:0;transition:opacity .15s}
+.two.back{animation:pop .3s var(--sp)}
+@keyframes shrink{to{height:52px;min-height:52px;padding-top:0;padding-bottom:0;opacity:.3}}
+@media (min-width:800px){
+#tw .tw{min-height:76px;padding:15px 16px;gap:16px}
+#tw .tw select,#tw .tw .t{height:44px;line-height:44px}
+#tw .tw .row .chip{height:38px;line-height:38px}
+#tw .tw input.wi,#tw .tw .x{height:44px}#tw .tw .x{width:44px}
+#tw .tw>.row:nth-child(3){gap:14px}
+#tw .tn{margin:10px 16px 6px}
+.tr .chips{animation:up .35s var(--sp)}
+#tw .tw.grow{animation:morph .5s var(--sp)}
+#tw .tw.shrink{animation:shrinkW .32s var(--sp) forwards}
+}
+@keyframes shrinkW{to{clip-path:inset(0 0 0 calc(100% - 180px) round 99px);height:34px;min-height:34px;padding-top:0;padding-bottom:0;opacity:.3}}
 </style>
 </head>
 <body>
 <main id="app"></main>
+<div class="lt" id="fab"><button class="ib ac" onclick="sheet(S.tab=='user'?S.last||'anime':S.tab)"></button></div>
 <div class="fade" aria-hidden="true"></div>
 <nav class="dock g" id="dock"><div class="dkr" id="dk"></div></nav>
 <div class="ov" id="ov"><div class="sh g" id="sh"></div></div>
@@ -1218,7 +1331,7 @@ function applyLang(){
  Object.assign(KIND.anime,{unit:L('Folgen','Episodes'),one:L('Folge','Episode'),part:L('Staffel','Season'),parts:L('Staffeln / Arcs','Seasons / Arcs')});
  Object.assign(KIND.manga,{unit:L('Kapitel','Chapters'),one:L('Kapitel','Chapter'),part:L('Band','Volume'),parts:L('Bände / Arcs','Volumes / Arcs')});
 }
-function setLang(l){S.lang=l;save();applyLang();$('dk').innerHTML='';render()}
+function setLang(l){S.lang=l;save();applyLang();const e=$('dk').querySelector('[data-k=user] span');if(e)e.textContent=L('Profil','Profile');render()}
 const save=()=>{try{localStorage.setItem('trk1',JSON.stringify(S))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=id=>document.getElementById(id);
@@ -1239,37 +1352,114 @@ function lg(){
    LG[id]=1}
   el.style.backdropFilter=`url(#${id}) blur(1px) saturate(190%) brightness(1.08)`})
 }
-addEventListener('resize',lg);
+addEventListener('resize',()=>dock());
 function dock(){
+ const fb=$('fab').firstElementChild;if(fb){if(!fb.innerHTML)fb.innerHTML=I.plus;fb.setAttribute('aria-label',L('Hinzufügen','Add'))}
+ if(S.tab!='user')S.last=S.tab;
  requestAnimationFrame(lg);
  const T={anime:'Anime',manga:'Manga',user:L('Profil','Profile')},d=$('dk');
  if(!d.children.length)d.innerHTML='<i class="ind"></i>'+Object.keys(T).map(k=>`<button class="dk" data-k="${k}" onclick="go('${k}')">${I[k]}<span>${T[k]}</span></button>`).join('');
- d.querySelectorAll('.dk').forEach((e,i)=>{const on=e.dataset.k==S.tab;e.classList.toggle('on',on);if(on)d.firstChild.style.transform=`translateX(${i*82}px)`})
+ d.querySelectorAll('.dk').forEach((e,i)=>{const on=e.dataset.k==S.tab;e.classList.toggle('on',on);if(on){const n=d.firstChild;n.style.transform=`translateX(${e.offsetLeft}px)`;n.style.width=e.offsetWidth+'px'}})
 }
-function go(t){S.tab=t;save();render()}
+let AT;
+function anim(){const a=$('app');clearTimeout(AT);a.classList.remove('in');void a.offsetWidth;a.classList.add('in');AT=setTimeout(()=>a.classList.remove('in'),800)}
+const TABS=['anime','manga','user'];let GH;
+function go(t){
+ const a=$('app'),f=TABS.indexOf(S.tab),n=TABS.indexOf(t);if(f==n)return;
+ S.tab=t;save();
+ if(!a.animate||matchMedia('(prefers-reduced-motion:reduce)').matches){render();return}
+ const d=Math.sign(n-f),y=scrollY;
+ if(GH)GH.remove();
+ const g=GH=a.cloneNode(true);g.classList.remove('in');g.inert=true;g.setAttribute('aria-hidden','true');
+ a.classList.remove('in');a.getAnimations().forEach(x=>x.cancel());
+ render();scrollTo(0,0);
+ Object.assign(g.style,{position:'absolute',margin:0,left:a.offsetLeft+'px',top:a.offsetTop-y+'px',width:a.offsetWidth+'px',pointerEvents:'none'});
+ a.after(g);
+ const o={duration:460,easing:'cubic-bezier(.32,.72,0,1)'},away=s=>({opacity:0,filter:'blur(14px)',borderRadius:'60px',transform:`translateX(${s*55}%) scale(.82,.94) skewX(${-s*5}deg)`}),here={opacity:1,filter:'blur(0px)',borderRadius:'0px',transform:'none'};
+ g.animate([here,away(-d)],{...o,fill:'forwards'}).onfinish=()=>g.remove();
+ a.animate([away(d),here],o);
+ const i=$('dk').firstElementChild,B=$('dk').querySelectorAll('.dk'),x=k=>B[k]?B[k].offsetLeft:0,w=(B[0]?B[0].offsetWidth:78),at=k=>`translateX(${x(k)}px)`;
+ if(i&&i.animate)i.animate([{transform:at(f),width:w+'px'},{transform:at(Math.min(f,n))+' scaleY(.8)',width:w+Math.abs(x(n)-x(f))+'px',offset:.45},{transform:at(n),width:w+'px'}],o)
+}
+/* Wischen wechselt den Tab */
+let SW=null;
+addEventListener('touchstart',e=>{const p=e.touches[0];SW=e.touches.length>1||e.target.closest('input,select,textarea,.chips,.dock,.ov')?null:[p.clientX,p.clientY]},{passive:true});
+addEventListener('touchend',e=>{if(!SW)return;const p=e.changedTouches[0],x=p.clientX-SW[0],y=p.clientY-SW[1];SW=null;if(Math.abs(x)<70||Math.abs(x)<Math.abs(y)*2)return;const t=TABS[TABS.indexOf(S.tab)-Math.sign(x)];if(t)go(t)},{passive:true});
+addEventListener('touchcancel',()=>SW=null)
 
 function render(){
  dock();
  if(S.tab=='user')return profile();
  const k=S.tab,K=KIND[k],f=S.filter[k],q=S.q[k].toLowerCase();
- $('app').innerHTML=`<div class="lt"><h1>${K.name}</h1><button class="ib ac" onclick="sheet('${k}')" aria-label="${L('Hinzufügen','Add')}">${I.plus}</button></div><div class="sub">${S[k].length} ${L('Einträge','entries')}</div>
+ $('app').innerHTML=`<div class="lt"><h1>${K.name}</h1></div><div class="sub">${S[k].length} ${L('Einträge','entries')}</div>
  <div class="row"><input id="q" placeholder="${L('Suchen','Search')}" value="${esc(S.q[k])}" oninput="S.q['${k}']=this.value;list()"></div>
- <div class="chips">${[['all',L('Alle','All')],...Object.entries(ST).map(([a,b])=>[a,b[0]])].map(([a,b])=>`<div class="chip ${f==a?'on':''}" onclick="S.filter['${k}']='${a}';save();render()">${b}</div>`).join('')}</div>
+ <div class="chips">${[['all',L('Alle','All')],...Object.entries(ST).map(([a,b])=>[a,b[0]])].map(([a,b])=>`<div class="chip ${f==a?'on':''}" onclick="S.filter['${k}']='${a}';save();render();anim()">${b}</div>`).join('')}</div>
  <div id="list"></div>`;
+ $('list').insertAdjacentHTML('beforebegin','<div id="tw"></div>');
+ const c=$('app').querySelector('.chips'),tr=document.createElement('div');tr.className='tr';c.before(tr);tr.append(c,$('tw'));
  list()
 }
+let TM=[],WO=false;
+function openW(o){
+ const k=$('tw').firstElementChild;
+ if(!o&&k&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  k.classList.remove('grow');k.classList.add('shrink');
+  setTimeout(()=>{WO=false;widget();$('tw')?.firstElementChild?.classList.add('back')},320);return}
+ WO=o;widget();if(o){const c=$('tw').firstElementChild;if(c)c.classList.add('grow')}}
+function left(x){
+ if(!x.total)return null;const n=nz(x.title),p=PRE.find(p=>!p.k&&(nz(p.n)==n||(p.al&&nz(p.al)==n)));let m=0;
+ for(let i=x.cur;i<x.total;i++){const v=(x.times&&x.times[i])||(p&&p.t[i])||x.min;if(!v)return null;m+=v}
+ return m
+}
+function setW(k,v){S[k]=v;save();widget()}
+function widget(){
+ const w=$('tw');if(!w)return;if(S.tab!='anime'){w.innerHTML='';return}
+ if(!WO){w.innerHTML=`<button class="g two" aria-expanded="false" onclick="openW(true)">${L('Folgen-Rechner','Episode calculator')}</button>`;return}
+ const cl=`<button class="x" onclick="openW(false)" aria-label="${L('Rechner schließen','Close calculator')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>`;
+ const a=S.anime.filter(x=>x.status=='watching'),x=a.find(y=>y.id==S.ta)||a[0];
+ if(!x){w.innerHTML=`<div class="card g tw"><div class="row">${cl}</div><p>${L('Kein aktiver Anime. Setze einen auf „Aktiv“, um die Restzeit zu sehen.','No active anime. Set one to “Active” to see the time left.')}</p></div>`;return}
+ const head=a.length>1?`<select onchange="setW('ta',this.value)">${a.map(y=>`<option value="${esc(y.id)}" ${y==x?'selected':''}>${esc(y.title)}</option>`).join('')}</select>`:`<div class="t">${esc(x.title)}</div>`;
+ const ok=left(x)!==null,md=S.wm||'min';let body;
+ if(!ok)body=`<p style="color:var(--er)">${L('Die Zeiten der Folgen fehlen. Du kannst sie nachtragen.','Episode times are missing. You can add them.')}</p><button class="chip" onclick="sheet('anime','${esc(x.id)}')">${L('Nachtragen','Add times')}</button>`;
+ else body=`<div class="row">${[['min',L('Minuten','Minutes')],['end',L('Bis Uhrzeit','Until')],['ep',L('Folgen','Episodes')]].map(([i,t])=>`<button class="chip ${md==i?'on':''}" onclick="setW('wm','${i}')">${t}</button>`).join('')}</div>
+ <div class="row"><input class="wi" ${md=='end'?'type="time"':'type="number" min="1" inputmode="numeric"'} placeholder="${md=='ep'?L('Folgen','Episodes'):L('Minuten','Minutes')}" aria-label="${md=='ep'?L('Folgen, die du schauen willst','Episodes you want to watch'):md=='end'?L('Zeit bis','Free until'):L('Freie Minuten','Free minutes')}" value="${WV[md]||''}" oninput="WV['${md}']=this.value;calc('${esc(x.id)}')"><div class="wr" id="wr" aria-live="polite"></div></div>`;
+ w.innerHTML=`<div class="card g tw"><div class="row">${head}${cl}</div>${body}</div>${ok?`<div class="tn">${L('Nur eine Schätzung, ohne Pausen gerechnet.','Estimate only, calculated without breaks.')}</div>`:''}`;
+ if(ok)calc(x.id)
+}
+const WV={};
+const dur=m=>(m>=60?Math.floor(m/60)+L(' Std ',' h '):'')+m%60+L(' Min',' min');
+const clock=m=>new Date(Date.now()+m*60000).toLocaleTimeString(L('de-DE','en-GB'),{hour:'2-digit',minute:'2-digit'});
+function calc(id){
+ const x=S.anime.find(y=>y.id==id),o=$('wr');if(!x||!o)return;
+ const md=S.wm||'min',v=WV[md],p=PRE.find(p=>!p.k&&(nz(p.n)==nz(x.title)||(p.al&&nz(p.al)==nz(x.title)))),t=i=>(x.times&&x.times[i])||(p&&p.t[i])||x.min,rest=x.total-x.cur;
+ if(!v){o.innerHTML=md=='ep'?L('Wie viele Folgen?','How many episodes?'):md=='end'?L('Bis wann hast du Zeit?','Free until when?'):L('Wie lange hast du Zeit?','How much time do you have?');return}
+ let n=0,m=0;
+ if(md=='ep'){const want=Math.max(0,Math.floor(+v));while(n<Math.min(want,rest))m+=t(x.cur+n++);
+  o.innerHTML=`<b>${dur(m)}</b>${L('fertig um','done at')} ${clock(m)}${want>rest?' · '+L('nur noch '+rest+' übrig','only '+rest+' left'):''}`;return}
+ let free=Math.max(0,Math.floor(+v));
+ if(md=='end'){const[h,i]=v.split(':').map(Number),now=new Date(),e=new Date();e.setHours(h,i,0,0);if(e<=now)e.setDate(e.getDate()+1);free=Math.floor((e-now)/60000)}
+ while(n<rest&&m+t(x.cur+n)<=free)m+=t(x.cur+n++);
+ o.innerHTML=`<b>${n} ${n==1?L('Folge','episode'):L('Folgen','episodes')}</b>${n?dur(m)+' · '+L('fertig um','done at')+' '+clock(m):L('Zu wenig Zeit für eine Folge','Not enough time for one episode')}`
+}
+document.addEventListener('visibilitychange',widget);
 function list(){
+ widget();
  const k=S.tab,K=KIND[k],f=S.filter[k],q=S.q[k].toLowerCase();
  const OR={watching:0,paused:1,dropped:2,planned:3,done:4};
  const l=S[k].filter(x=>(f=='all'||x.status==f)&&x.title.toLowerCase().includes(q)).sort((a,b)=>OR[a.status]-OR[b.status]);
  $('list').innerHTML=l.length?l.map(x=>{
   const p=x.total?Math.min(100,x.cur/x.total*100):(x.cur?100:0),s=ST[x.status],ps=pos(x,K),ai=arcOf(x),mt=ai>=0&&x.meta?x.meta[ai]:null,cv=x.cover;
-  return `<div class="card g it">${cv?`<img class="cv" src="${cv}" alt="">`:`<div class="cv ph">${K.ico}</div>`}<div class="ct"><div class="hd"><div class="t">${esc(x.title)}</div>${x.score?`<span class="sc">${I.star}${x.score}</span>`:''}<button class="ib sm" onclick="sheet('${k}','${x.id}')">${I.edit}</button></div>
+  return `<div class="card g it" data-id="${esc(x.id)}">${cv?`<img class="cv" src="${cv}" alt="">`:`<div class="cv ph">${K.ico}</div>`}<div class="ct"><div class="hd"><div class="t">${esc(x.title)}</div>${x.score?`<span class="sc">${I.star}${x.score}</span>`:''}<button class="ib sm" onclick="sheet('${k}','${x.id}')">${I.edit}</button></div>
   <div class="meta"><span><i class="dot" style="background:${s[1]}"></i>${s[0]}</span>${ps?`<span>${ps}</span>`:''}${k=='anime'&&mt&&mt.filler&&!done(x)&&x.status!='planned'?`<span class="tg">Filler</span>`:''}</div>
   <div class="ft"><div class="bar"><i style="width:${p}%"></i></div><button class="ib sm" onclick="step('${x.id}',-1)">${I.minus}</button><button class="ib sm" onclick="step('${x.id}',1)">${I.plus}</button></div></div></div>`}).join('')
  :`<div class="empty g card">${K.ico}<div>${L('Noch nichts hier','Nothing here yet')}</div></div>`
 }
 function step(id,d){
+ const q=()=>[...document.querySelectorAll('.it')].find(c=>c.dataset.id==id)?.querySelector('.bar i'),w=q()?.style.width;
+ bump(id,d);
+ const b=q();if(b&&w&&b.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)b.animate([{width:w},{width:b.style.width}],{duration:450,easing:'cubic-bezier(.32,.72,0,1)'})
+}
+function bump(id,d){
  const x=S[S.tab].find(a=>a.id==id);if(!x)return;
  if(x.status=='planned'){if(d>0){x.status='watching';save();list()}return}
  x.cur=Math.max(0,x.cur+d);delete x.watched;
@@ -1279,11 +1469,12 @@ function step(id,d){
  save();list()
 }
 function sheet(k,id){
- const K=KIND[k],x=id?S[k].find(a=>a.id==id):{title:'',cur:0,total:'',status:'planned',score:''};SK=k;U=x.unit||'';CT=!!x.cont;P=(x.parts||[]).slice();CV=x.cover||'';M=(x.meta||[]).map(m=>Object.assign({},m));
+ const K=KIND[k],x=id?S[k].find(a=>a.id==id):{title:'',cur:0,total:'',status:'planned',score:''};SK=k;U=x.unit||'';CT=!!x.cont;P=(x.parts||[]).slice();CV=x.cover||'';TM=(x.times||[]).slice();M=(x.meta||[]).map(m=>Object.assign({},m));
  $('sh').innerHTML=`<h2>${id?L('Bearbeiten','Edit'):L(K.name+' hinzufügen','Add '+K.name.toLowerCase())}</h2>
  <div><div class="lb">${L('Titel','Title')}</div><input id="f_t" value="${esc(x.title)}" ${!id?'oninput="sug(this.value)" autocomplete="off"':''}><div id="sg" class="chips" style="flex-wrap:wrap;overflow:visible;margin:8px 0 0"></div></div>
  <div class="g2"><div><div class="lb" id="lc">${K.unit} ${L('gesehen','watched')}</div><input id="f_c" type="number" min="0" value="${x.cur}"></div>
  <div><div class="lb" id="ln">${L(K.unit+' gesamt','Total '+K.unit.toLowerCase())}</div><input id="f_n" type="number" min="0" value="${x.total}" ${P.length?'disabled':''}></div></div>
+ ${k=='anime'?`<div><div class="lb">${L('Minuten pro Folge (falls Zeiten fehlen)','Minutes per episode (if times are missing)')}</div><input id="f_m" inputmode="numeric" placeholder="24:00" value="${x.min||''}"></div>`:''}
  <details class="dt" ${P.length?'open':''}><summary>${L('Aufbau:','Structure:')} ${K.parts} ${L('und','and')} ${K.unit}</summary><div class="g2" style="margin-top:10px"><div><div class="lb">${L('Anzahl','Number of')} ${K.parts}</div><input id="f_p" type="number" min="0" max="60" value="${P.length||''}" oninput="setP(this.value)"></div><div><div class="lb">${K.unit} ${L('pro','per')} ${K.part}</div><input id="f_all" type="number" min="0" placeholder="${L('für alle','for all')}" oninput="fillP(this.value)"></div></div>${k=='manga'?`<button type="button" class="chip fl ${CT?'on':''}" style="margin-top:10px" onclick="togK(this)">${L('Kapitel fortlaufend zählen','Number chapters continuously')}</button>`:''}<div class="pg" id="pg"></div></details>
  <div class="g2"><div><div class="lb">Status</div><select id="f_s">${Object.entries(ST).map(([a,b])=>`<option value="${a}" ${x.status==a?'selected':''}>${b[0]}</option>`).join('')}</select></div>
  <div><div class="lb">${L('Bewertung (1 bis 10)','Rating (1 to 10)')}</div><input id="f_r" type="number" min="1" max="10" value="${x.score}"></div></div>
@@ -1292,6 +1483,15 @@ function sheet(k,id){
  $('ov').classList.add('on')
 }
 let PRE=[],EMB=[];
+/* Folgenzeit "mm:ss", "h:mm:ss" oder Minuten; Rest ab 10 s wird aufgerundet */
+function rmin(v){let s=0;if(typeof v=='number')s=Math.round(v*60);else if(typeof v=='string'&&/^\d+(:[0-5]?\d){0,2}$/.test(v.trim())){const a=v.trim().split(':').map(Number);s=a.length==1?a[0]*60:a.reduce((n,p)=>n*60+p,0)}return s>0?Math.floor(s/60)+(s%60>=10?1:0):0}
+function times(x,e){
+ let t=[];const all=(n,l,d)=>Array.from({length:n},(_,j)=>rmin((Array.isArray(l)?l[j]:null)??d));
+ if(Array.isArray(x.arcs)&&x.arcs.length)x.arcs.forEach((a,i)=>t.push(...all(e[i],a.times,a.time??x.time)));
+ else if(Array.isArray(x.episodesPerSeason))e.forEach((n,i)=>t.push(...all(n,Array.isArray(x.times)?x.times[i]:null,x.time)));
+ else t=all(e[0]||0,x.times,x.time);
+ return t.some(v=>v)?t:[]
+}
 function conv(x){
  let e=[],m=null;
  if(Array.isArray(x.arcs)&&x.arcs.length){
@@ -1300,7 +1500,7 @@ function conv(x){
   m=a.map(r=>({name:String(r.name||'').slice(0,60),cover:'',filler:!!r.filler}));
  }else if(Array.isArray(x.episodesPerSeason))e=x.episodesPerSeason.map(n=>Math.max(0,+n||0));
  else if(+x.totalEpisodes>0)e=[+x.totalEpisodes];
- return{n:String(x.title||''),al:String(x.alias||''),e:e.slice(0,60),m}
+ return{t:times(x,e),n:String(x.title||''),al:String(x.alias||''),e:e.slice(0,60),m}
 }
 const MP=[{n:'One Piece',al:'',e:[],m:null,k:'manga',v:113}];let U='';
 function setPre(d){PRE=(Array.isArray(d)?d:[]).filter(x=>x&&typeof x.title=='string'&&x.title.trim()).map(conv).filter(p=>p.e.length).concat(MP)}
@@ -1326,13 +1526,14 @@ function sug(v){
  const q=nz(v),g=$('sg');if(q.length<2){g.innerHTML='';return}
  const ex=PRE.findIndex(p=>(p.k||'anime')==SK&&(nz(p.n)==q||(p.al&&nz(p.al)==q)));
  if(ex<0&&U){U='';$('f_n').value='';unitUI()}
+ if(ex<0)TM=[];
  if(ex>=0)applyP(ex,true);
  const m=[];PRE.forEach((p,i)=>{if((p.k||'anime')==SK&&m.length<6&&(nz(p.n).includes(q)||(p.al&&nz(p.al).includes(q))))m.push(i)});
  g.innerHTML=m.map(i=>`<div class="chip" onclick="applyP(${i})">${esc(PRE[i].n)}</div>`).join('')
 }
 function applyP(i,keep){
  const p=PRE[i];if(!keep){$('f_t').value=p.n;$('sg').innerHTML=''}
- U=p.v?'band':'';if(p.v){P=[];M=[];$('f_p').value='';renderParts();$('f_n').value=p.v;unitUI();return}
+ U=p.v?'band':'';TM=(p.t||[]).slice();if(p.v){P=[];M=[];$('f_p').value='';renderParts();$('f_n').value=p.v;unitUI();return}
  unitUI();P=p.e.slice();M=p.m?p.m.map(m=>Object.assign({},m)):[];$('f_p').value=P.length;$('f_all').value='';document.querySelector('.dt').open=true;renderParts()
 }
 function showC(){
@@ -1347,7 +1548,7 @@ function pickC(i){
 function closeS(){delete $('sh').dataset.c;$('ov').classList.remove('on')}
 function commit(k,id){
  const t=$('f_t').value.trim();if(!t){$('f_t').focus();return}
- const o={unit:U,title:t,cur:Math.max(0,+$('f_c').value||0),total:P.length?P.reduce((a,b)=>a+b,0):Math.max(0,+$('f_n').value||0),parts:P.slice(),cont:CT,cover:CV,meta:M.map(m=>({name:(m.name||'').trim(),cover:'',filler:!!m.filler})),status:$('f_s').value,score:Math.min(10,Math.max(0,+$('f_r').value||0))||''};
+ const o={times:TM.slice(),min:$('f_m')?rmin($('f_m').value):0,unit:U,title:t,cur:Math.max(0,+$('f_c').value||0),total:P.length?P.reduce((a,b)=>a+b,0):Math.max(0,+$('f_n').value||0),parts:P.slice(),cont:CT,cover:CV,meta:M.map(m=>({name:(m.name||'').trim(),cover:'',filler:!!m.filler})),status:$('f_s').value,score:Math.min(10,Math.max(0,+$('f_r').value||0))||''};
  if(id)Object.assign(S[k].find(a=>a.id==id),o);else S[k].unshift(Object.assign({id:Date.now().toString(36)},o));
  save();closeS();render()
 }
@@ -1363,12 +1564,14 @@ function profile(){
  const all=[...a,...m].filter(x=>x.score),avg=all.length?(all.reduce((n,x)=>n+x.score,0)/all.length).toFixed(1):'–';
  const st=(b,l)=>`<div class="stat g"><b>${b}</b><span>${l}</span></div>`;
  $('app').innerHTML=`<h1>${L('Profil','Profile')}</h1>
+ <div class="pf"><div>
  <div class="card g" style="padding:22px"><div class="av">${esc(((S.name=='Gast'?L('Gast','Guest'):S.name)[0]||'G').toUpperCase())}</div>
  <div class="lb">Name</div><input value="${esc(S.name=='Gast'?L('Gast','Guest'):S.name)}" oninput="S.name=this.value;save();document.querySelector('.av').textContent=(this.value[0]||'G').toUpperCase()"></div>
  <div class="card g"><div class="lb">${L('Sprache','Language')}</div><div class="row">${[['de','Deutsch'],['en','English']].map(([a,b])=>`<button class="chip ${L('de','en')==a?'on':''}" style="flex:1" aria-pressed="${L('de','en')==a}" onclick="setLang('${a}')">${b}</button>`).join('')}</div></div>
+ </div><div>
  <div class="g2" style="margin-bottom:10px">${st(eps,L('Folgen gesehen','Episodes watched'))}${st(chs,L('Kapitel gelesen','Chapters read'))}${vols?st(vols,L('Bände gelesen','Volumes read')):''}${st(c(a,'done')+c(m,'done'),L('Abgeschlossen','Completed'))}${st(avg,L('Ø Bewertung','Avg. rating'))}</div>
  <div class="g2"><button class="btn" onclick="exp()">${L('Exportieren','Export')}</button><button class="btn" onclick="imp()">${L('Importieren','Import')}</button></div><div class="g2" style="margin-top:10px"><button class="btn" onclick="impP()">${L('Presets laden','Load presets')}</button><button class="btn" onclick="resP()">${L('Presets zurücksetzen','Reset presets')}</button></div><button class="btn d" id="rs" style="width:100%;margin-top:10px" onclick="reset()">${L('Alles löschen','Delete all')}</button>
- <p class="sub" style="margin-top:14px">${L('Alle Daten liegen nur lokal in diesem Browser.','All data is stored only in this browser.')}</p>`
+ <p class="sub" style="margin-top:14px">${L('Alle Daten liegen nur lokal in diesem Browser.','All data is stored only in this browser.')}</p></div></div>`
 }
 const SO={done:'completed',watching:'watching',planned:'planned',paused:'paused',dropped:'dropped'};
 const SI={completed:'done',complete:'done',done:'done',finished:'done',watching:'watching',reading:'watching',planned:'planned',plan_to_watch:'planned',plan_to_read:'planned',paused:'paused',on_hold:'paused',dropped:'dropped'};
@@ -1377,7 +1580,7 @@ function out(x){
  let w={},r=x.cur;
  const ok=x.watched&&Object.keys(x.watched).length==P.length&&Object.values(x.watched).reduce((n,a)=>n+a.length,0)==x.cur;
  if(ok)w=x.watched;else P.forEach((n,i)=>{const c=Math.min(r,n);w[i]=Array.from({length:c},(_,j)=>j+1);r-=c});
- return Object.assign({id:x.id,name:x.title},x.unit?{unit:x.unit}:{},x.cover?{cover:x.cover}:{},{seasonCount:P.length,episodesPerSeason:P,watched:w,status:SO[x.status]||'planned'},x.score?{score:x.score}:{},x.cont?{continuous:true}:{},x.meta&&x.meta.some(m=>m.name||m.cover||m.filler)?{arcs:x.meta.map(m=>({name:m.name||'',cover:m.cover||'',filler:!!m.filler}))}:{})
+ return Object.assign({id:x.id,name:x.title},x.unit?{unit:x.unit}:{},x.cover?{cover:x.cover}:{},{seasonCount:P.length,episodesPerSeason:P,watched:w,status:SO[x.status]||'planned'},x.score?{score:x.score}:{},x.times&&x.times.length?{times:x.times}:{},x.min?{minutes:x.min}:{},x.cont?{continuous:true}:{},x.meta&&x.meta.some(m=>m.name||m.cover||m.filler)?{arcs:x.meta.map(m=>({name:m.name||'',cover:m.cover||'',filler:!!m.filler}))}:{})
 }
 async function cp(){
  const t=$('ex'),b=$('cpb');let ok=false;
@@ -1403,6 +1606,8 @@ function clean(l){
   if(w){watched={};parts.forEach((n,i)=>{watched[i]=(Array.isArray(w[i])?w[i]:[]).map(Number).filter(e=>e>=1&&e<=n)});cur=Object.values(watched).reduce((n,a)=>n+a.length,0)}
   const o={id:String(x.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6)),title:String(x.name||x.title).trim().slice(0,200),cur,total:parts.length?parts.reduce((a,b)=>a+b,0):Math.max(0,+x.total||0),status:SI[String(x.status).toLowerCase()]||'planned',score:Math.min(10,Math.max(0,+x.score||0))||'',parts};
   if(watched)o.watched=watched;
+  if(Array.isArray(x.times))o.times=x.times.slice(0,5000).map(v=>Math.max(0,Math.round(+v)||0));
+  if(+x.minutes>0)o.min=Math.round(+x.minutes);
   if(x.unit=='band'){o.unit='band';if(!parts.length||x.seasonCount==1){o.parts=[];o.total=parts[0]||o.total;o.meta=[];delete o.watched}}
   if(x.continuous)o.cont=true;
   {const am=Array.isArray(x.arcs)?x.arcs:[],re=/^data:image\/[a-z+.-]+;base64,[A-Za-z0-9+\/=]+$/;o.meta=parts.map((_,i)=>{const a=am[i]||{};return{name:typeof a.name=='string'?a.name.slice(0,60):'',cover:(typeof a.cover=='string'&&re.test(a.cover))?a.cover:'',filler:!!a.filler}})}
@@ -1432,6 +1637,7 @@ document.addEventListener('touchstart',()=>{},{passive:true});
 applyLang();
 loadPre();
 render();
+anim();
 </script>
 </body>
 </html>
